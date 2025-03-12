@@ -11,8 +11,8 @@ static void testCreateStack()
     Stack s1, s2;
     //cout << s1.toString() << endl;
     //cout << s2.toString() << endl;
-    assert(s1.maxSize() == 10);
-    assert(s2.maxSize() == 10);
+    assert(s1.getMaxSize() == 10);
+    assert(s2.getMaxSize() == 10);
 
     cout << "\nPassed" << endl;
 }
@@ -23,8 +23,8 @@ static void testCreateStackExplicit()
     Stack s1(5), s2(20);
     //cout << s1.toString() << endl;
     //cout << s2.toString() << endl;
-    assert(s1.maxSize() == 5);
-    assert(s2.maxSize() == 20);
+    assert(s1.getMaxSize() == 5);
+    assert(s2.getMaxSize() == 20);
 
     cout << "\nPassed" << endl;
 }
@@ -34,7 +34,7 @@ static void testTopVal()
 {
     Stack s1;
     //cout << "Top value: " << to_string(s1.topVal()) << endl;
-    assert(s1.topVal() == NULL);
+    assert(s1.topVal() == -1);
     s1.push(7);
     assert(s1.topVal() == 7);
     //cout << "Top value: " << to_string(s1.topVal()) << endl;
@@ -75,7 +75,7 @@ static void testPushFull()
     s1.push(2);
     s1.push(3);
     //cout << s1.toString() << endl;
-    assert(s1.maxSize() == 2);
+    assert(s1.getMaxSize() == 2);
     assert(s1.currentSize() == 2);
 
     cout << "\nPassed" << endl;
@@ -136,7 +136,7 @@ static void testCopyingConstructor()
     s1.push(2);
     Stack s2 = s1;
     assert(s1.getId() == s2.getId());
-    assert(s1.maxSize() == s2.maxSize());
+    assert(s1.getMaxSize() == s2.getMaxSize());
     assert(s1.currentSize() == s2.currentSize());
 
     //cout << "s1: " << s1.toString() << endl;
@@ -155,7 +155,7 @@ static void testAssignmentOperator()
     //cout << "Before:\n" << "s2: " << s2.toString() << endl;
     s2 = s1;
     assert(s1.getId() != s2.getId());
-    assert(s1.maxSize() == s2.maxSize());
+    assert(s1.getMaxSize() == s2.getMaxSize());
     assert(s1.currentSize() == s2.currentSize());
 
     //cout << "After:\n" << "s2: " << s2.toString() << endl;
@@ -179,7 +179,7 @@ static void testHeapInitialisation()
 static void testHeapValues()
 {
     Stack* s1 = new Stack(5);
-    assert(s1->maxSize() == 5);
+    assert(s1->getMaxSize() == 5);
     assert(s1->currentSize() == 0);
     //cout << "s1: " << s1->toString() << endl;
     delete s1;
@@ -191,7 +191,7 @@ static void testHeapValues()
 static void testHeapTopVal()
 {
     Stack* s1 = new Stack();
-    assert(s1->topVal() == NULL);
+    assert(s1->topVal() == -1);
     //cout << "Top value: " << to_string(s1->topVal()) << endl;
     s1->push(7);
     assert(s1->topVal() == 7);
@@ -249,7 +249,7 @@ static void testHeapPop()
 static void testingStackArgument(Stack stackIn)
 {
     cout << "Stack passed in" << endl;
-    assert(stackIn.maxSize() == 10);
+    assert(stackIn.getMaxSize() == 10);
     assert(stackIn.topVal() == 1);
     stackIn.push(2);
     assert(stackIn.topVal() == 2);
@@ -260,7 +260,7 @@ static void testingStackArgument(Stack stackIn)
 static void testingHeapArgument(Stack* stackIn)
 {
     cout << "Stack passed in" << endl;
-    assert(stackIn->maxSize() == 10);
+    assert(stackIn->getMaxSize() == 10);
     assert(stackIn->topVal() == 1);
     stackIn->push(2);
     assert(stackIn->topVal() == 2);
@@ -287,6 +287,7 @@ static void testPassingAsArgument()
 Stack createStackObj(int maxSizeIn = 10)
 {
     cout << "Stack initialised, now being returned" << endl;
+
     return Stack(maxSizeIn);
 }
 
@@ -295,7 +296,7 @@ static void testReturningStack()
 {   
     Stack s1 = createStackObj(); // Assign a stack to a variable using the output of another function
     assert(s1.getId() != NULL);
-    assert(s1.maxSize() == 10);
+    assert(s1.getMaxSize() == 10);
     s1.push(1);
     assert(s1.topVal() == 1);
   
@@ -304,8 +305,9 @@ static void testReturningStack()
     cout << "\nPassed" << endl;
 }
 
-// 
-static void testChainedAssignment() {
+// Testing chained assignment
+static void testChainedAssignment()
+{
     Stack s1, s2, s3;
 
     s3.push(1);
