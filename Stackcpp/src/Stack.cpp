@@ -4,30 +4,43 @@ using namespace std;
 
 int Stack::staticId = 1; // Initialising static var
 
-Stack::Stack() : _id(staticId++), _maxSize(10) // Default
+Stack::Stack() : _id(staticId++), _maxSize(10), _currentSize(0) // Default
 {
-    std::vector<int> _stack;
+    _stack = new int[_maxSize];
 }
 
-Stack::Stack(int stackSizer) : _id(staticId++), _maxSize(stackSizer) // Explicit
+Stack::Stack(int stackSizer) : _id(staticId++), _maxSize(stackSizer), _currentSize(0) // Explicit
 {
-    std::vector<int> _stack;
+    _stack = new int[_maxSize];
 }
 
 Stack::~Stack() // Destructor
 {
+    delete[] _stack;
 }
 
 // Copy constructor
-Stack::Stack(const Stack& original) : _id(original._id), _maxSize(original._maxSize), _stack(original._stack) {}
+Stack::Stack(const Stack& original) : _id(original._id), _maxSize(original._maxSize), _currentSize(original._currentSize), _stack(new int[_maxSize])
+{
+    for (int i = 0; i < _currentSize; i++)
+    {
+        _stack[i] = original._stack[i];
+    }
+}
 
 // Assignment operator
 Stack& Stack::operator=(const Stack& original)
 {
     if (&original != this)
+        delete[] _stack;
     {
         _maxSize = original._maxSize;
-        _stack = original._stack;
+        _currentSize = original._currentSize;
+        _stack = new int[_maxSize];
+
+        for (int i = 0; i < _currentSize; i++) {
+            _stack[i] = original._stack[i];
+        }
     }
 
     return *this; // For cascading
@@ -36,9 +49,10 @@ Stack& Stack::operator=(const Stack& original)
 // Push to end for simulating a LIFO system
 void Stack::push(int element)
 {
-    if (!isFull())
+    if (!isFull() && element > 0)
     {
-        _stack.push_back(element);
+        _stack[_currentSize] = element;
+        _currentSize++;
     }
 }
 
@@ -47,31 +61,15 @@ void Stack::pop()
 {
     if (!isEmpty())
     {
-        _stack.pop_back();
+        _currentSize--;
+        _stack[_currentSize] = -1;
     }
-}
-
-// Get value at the top of the stack (last element)
-int Stack::topVal() const
-{
-    if (isEmpty())
-    {
-        return -1;
-    }
-
-    return _stack[currentSize() - 1];
-}
-
-// Get current size (element count)
-int Stack::currentSize() const
-{
-    return _stack.size();
 }
 
 // Check if the stack is full
 bool Stack::isFull() const
 {
-    if (currentSize() == getMaxSize())
+    if (_currentSize == _maxSize)
     {
         return true;
     }
@@ -82,12 +80,23 @@ bool Stack::isFull() const
 // Check if stack is empty
 bool Stack::isEmpty() const
 {
-    if (currentSize() == 0) 
+    if (_currentSize == 0)
     {
         return true;
     }
-    
+
     return false;
+}
+
+// Get value at the top of the stack (last element)
+int Stack::topVal() const
+{
+    if (isEmpty())
+    {
+        return -1;
+    }
+
+    return _stack[_currentSize - 1];
 }
 
 // Getters
@@ -98,7 +107,13 @@ int Stack::getMaxSize() const
     return _maxSize;
 }
 
-std::vector<int> Stack::getStack() const
+// Get current size (element count)
+int Stack::getCurrentSize() const
+{
+    return _currentSize;
+}
+
+int* Stack::getStack() const
 {
     return _stack;
 }

@@ -1,6 +1,7 @@
-#include "Stack.h"
 #include <cassert>
 #include <iostream>
+#include <string>
+#include "Stack.h"
 #include "test_stack.h"
 
 using namespace std;
@@ -62,7 +63,7 @@ static void testPush()
     s1.push(5);
     assert(s1.topVal() == 5);
     //cout << s1.toString() << endl;
-    assert(s1.currentSize() == 4);
+    assert(s1.getCurrentSize() == 4);
 
     cout << "\nPassed" << endl;
 }
@@ -76,7 +77,7 @@ static void testPushFull()
     s1.push(3);
     //cout << s1.toString() << endl;
     assert(s1.getMaxSize() == 2);
-    assert(s1.currentSize() == 2);
+    assert(s1.getCurrentSize() == 2);
 
     cout << "\nPassed" << endl;
 }
@@ -90,10 +91,10 @@ static void testPop()
     s1.push(3);
     assert(s1.topVal() == 3);
     s1.pop();
-    assert(s1.currentSize() == 2);
+    assert(s1.getCurrentSize() == 2);
     assert(s1.topVal() == 2);
     s1.pop();
-    assert(s1.currentSize() == 1);
+    assert(s1.getCurrentSize() == 1);
     assert(s1.topVal() == 1);
     //cout << s1.toString() << endl;
 
@@ -105,7 +106,7 @@ static void testPopEmpty()
 {
     Stack s1;
     s1.pop();
-    assert(s1.currentSize() == 0);
+    assert(s1.getCurrentSize() == 0);
     //cout << s1.toString() << endl;
 
     cout << "\nPassed" << endl;
@@ -129,25 +130,21 @@ static void testStaticId()
 }
 
 // 10 - Testing copying an object over to another using a constructor
-static void testCopyingConstructor()
-{
+static void testCopyingConstructor() {
     Stack s1(8);
     s1.push(1);
     s1.push(2);
     Stack s2 = s1;
     assert(s1.getId() == s2.getId());
-    assert(s1.getMaxSize() == s2.getMaxSize());
-    assert(s1.currentSize() == s2.currentSize());
-
-    //cout << "s1: " << s1.toString() << endl;
-    //cout << "s2: " << s2.toString() << endl;
-
-    cout << "\nPassed" << endl;
+    assert(s1.getMaxSize() == s2.getMaxSize()); 
+    assert(s1.getCurrentSize() == s2.getCurrentSize());
 }
+
 
 // 11 - Testing assigning parameters from one object to another
 static void testAssignmentOperator()
 {
+    cout << "num 11 began" << endl;
     Stack s1(20), s2(5);
     s1.push(1);
     s1.push(2);
@@ -156,7 +153,7 @@ static void testAssignmentOperator()
     s2 = s1;
     assert(s1.getId() != s2.getId());
     assert(s1.getMaxSize() == s2.getMaxSize());
-    assert(s1.currentSize() == s2.currentSize());
+    assert(s1.getCurrentSize() == s2.getCurrentSize());
 
     //cout << "After:\n" << "s2: " << s2.toString() << endl;
 
@@ -180,7 +177,7 @@ static void testHeapValues()
 {
     Stack* s1 = new Stack(5);
     assert(s1->getMaxSize() == 5);
-    assert(s1->currentSize() == 0);
+    assert(s1->getCurrentSize() == 0);
     //cout << "s1: " << s1->toString() << endl;
     delete s1;
 
@@ -219,7 +216,7 @@ static void testHeapPush()
     assert(s1->topVal() == 2);
     s1->push(3);
     assert(s1->topVal() == 2);
-    assert(s1->currentSize() == 2);
+    assert(s1->getCurrentSize() == 2);
     //cout << "s1: " << s1->toString() << endl;
 
     delete s1;
@@ -320,7 +317,7 @@ static void testChainedAssignment()
     // Should have same top value
     assert(s1.topVal() == s2.topVal() && s2.topVal() == s3.topVal());
     // Should have same size
-    assert(s1.currentSize() == s2.currentSize() && s2.currentSize() == s3.currentSize());
+    assert(s1.getCurrentSize() == s2.getCurrentSize() && s2.getCurrentSize() == s3.getCurrentSize());
 
     s1.pop();
     assert(s1.topVal() != s2.topVal());  // s2 should be unchanged

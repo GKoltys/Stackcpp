@@ -1,8 +1,6 @@
 #ifndef STACK_H
 #define STACK_H
 
-#include <vector>
-
 class Stack
 {
     public:
@@ -20,19 +18,20 @@ class Stack
         void pop();
         
         // Information
-        int topVal() const;
-        int getMaxSize() const;
-        int currentSize() const;
         bool isFull() const;
         bool isEmpty() const;
+        int topVal() const;
+        int getMaxSize() const;
+        int getCurrentSize() const;
+        int* getStack() const;
         int getId() const;
-        std::vector<int> getStack() const;
 
     private:
         static int staticId;
         const int _id;
         int _maxSize;
-        std::vector<int> _stack;
+        int _currentSize;
+        int* _stack;  
 };
 
 #endif
