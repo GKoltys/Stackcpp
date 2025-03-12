@@ -1,6 +1,7 @@
 #include "Stack.h"
 #include <cassert>
 #include <iostream>
+#include "test_stack.h"
 
 using namespace std;
 
@@ -334,7 +335,7 @@ static void testChainedAssignment() {
 }
 
 // Runs all tests
-static void runAllTests()
+void runAllTests()
 {
     cout << "1: Create Stack" << endl;
     testCreateStack();
@@ -430,8 +431,9 @@ static void runAllTests()
     testChainedAssignment();
 }
 
-
+/*
 int main()
 {
     runAllTests();
 }
+*/

@@ -127,10 +127,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\Stack.cpp" />
     <ClCompile Include="src\test_stack.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\test_stack.h" />
     <ClInclude Include="src\Stack.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

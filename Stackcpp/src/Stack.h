@@ -5,8 +5,6 @@
 #include <string>
 #include <iostream>
 
-using namespace std;
-
 class Stack
 {
     public:
@@ -29,9 +27,9 @@ class Stack
         int currentSize();
         bool isFull();
         bool isEmpty();
-        string getInfo();
+        std::string getInfo();
         int getId() const;
-        string toString();
+        std::string toString();
 
     protected:
         int getStackSizer();
@@ -42,7 +40,7 @@ class Stack
         int _id;
         int _stackSizer;
         std::vector<int> _stack;
-        const string _info;
+        const std::string _info;
 };
 
 #endif
