@@ -2,8 +2,6 @@
 #define STACK_H
 
 #include <vector>
-#include <string>
-#include <iostream>
 
 class Stack
 {
@@ -27,9 +25,7 @@ class Stack
         int currentSize();
         bool isFull();
         bool isEmpty();
-        std::string getInfo();
         int getId() const;
-        std::string toString();
 
     protected:
         int getStackSizer();
@@ -40,7 +36,6 @@ class Stack
         int _id;
         int _stackSizer;
         std::vector<int> _stack;
-        const std::string _info;
 };
 
 #endif

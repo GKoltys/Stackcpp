@@ -9,8 +9,8 @@ using namespace std;
 static void testCreateStack()
 {
     Stack s1, s2;
-    cout << s1.toString() << endl;
-    cout << s2.toString() << endl;
+    //cout << s1.toString() << endl;
+    //cout << s2.toString() << endl;
     assert(s1.maxSize() == 10);
     assert(s2.maxSize() == 10);
 
@@ -21,8 +21,8 @@ static void testCreateStack()
 static void testCreateStackExplicit()
 {
     Stack s1(5), s2(20);
-    cout << s1.toString() << endl;
-    cout << s2.toString() << endl;
+    //cout << s1.toString() << endl;
+    //cout << s2.toString() << endl;
     assert(s1.maxSize() == 5);
     assert(s2.maxSize() == 20);
 
@@ -33,18 +33,18 @@ static void testCreateStackExplicit()
 static void testTopVal()
 {
     Stack s1;
-    cout << "Top value: " << to_string(s1.topVal()) << endl;
+    //cout << "Top value: " << to_string(s1.topVal()) << endl;
     assert(s1.topVal() == NULL);
     s1.push(7);
     assert(s1.topVal() == 7);
-    cout << "Top value: " << to_string(s1.topVal()) << endl;
+    //cout << "Top value: " << to_string(s1.topVal()) << endl;
     s1.push(8);
     assert(s1.topVal() == 8);
-    cout << "Top value: " << to_string(s1.topVal()) << endl;
+    //cout << "Top value: " << to_string(s1.topVal()) << endl;
     s1.push(9);
     assert(s1.topVal() == 9);
-    cout << "Top value: " << to_string(s1.topVal()) << endl;
-    cout << s1.toString() << endl;
+    //cout << "Top value: " << to_string(s1.topVal()) << endl;
+    //cout << s1.toString() << endl;
 
     cout << "\nPassed" << endl;
 }
@@ -61,7 +61,7 @@ static void testPush()
     assert(s1.topVal() == 3);
     s1.push(5);
     assert(s1.topVal() == 5);
-    cout << s1.toString() << endl;
+    //cout << s1.toString() << endl;
     assert(s1.currentSize() == 4);
 
     cout << "\nPassed" << endl;
@@ -74,7 +74,7 @@ static void testPushFull()
     s1.push(1);
     s1.push(2);
     s1.push(3);
-    cout << s1.toString() << endl;
+    //cout << s1.toString() << endl;
     assert(s1.maxSize() == 2);
     assert(s1.currentSize() == 2);
 
@@ -95,7 +95,7 @@ static void testPop()
     s1.pop();
     assert(s1.currentSize() == 1);
     assert(s1.topVal() == 1);
-    cout << s1.toString() << endl;
+    //cout << s1.toString() << endl;
 
     cout << "\nPassed" << endl;
 }
@@ -106,21 +106,13 @@ static void testPopEmpty()
     Stack s1;
     s1.pop();
     assert(s1.currentSize() == 0);
-    cout << s1.toString() << endl;
+    //cout << s1.toString() << endl;
 
     cout << "\n Passed" << endl;
 }
 
 // 8 - Testing the constant parameter across multiple objects
-static void testConstInfo()
-{
-    Stack s1, s2;
-    assert(s1.getInfo() == s2.getInfo());
-    cout << "s1: " << s1.getInfo() << endl;
-    cout << "s2: " << s2.getInfo() << endl;
-
-    cout << "\nPassed" << endl;
-}
+// removed
 
 // 9 - Testing the incrementation of a static variable across multiple objects
 static void testStaticId()
@@ -147,8 +139,8 @@ static void testCopyingConstructor()
     assert(s1.maxSize() == s2.maxSize());
     assert(s1.currentSize() == s2.currentSize());
 
-    cout << "s1: " << s1.toString() << endl;
-    cout << "s2: " << s2.toString() << endl;
+    //cout << "s1: " << s1.toString() << endl;
+    //cout << "s2: " << s2.toString() << endl;
 
     cout << "\nPassed" << endl;
 }
@@ -159,14 +151,14 @@ static void testAssignmentOperator()
     Stack s1(20), s2(5);
     s1.push(1);
     s1.push(2);
-    cout << "s1: " << s1.toString() << endl;
-    cout << "Before:\n" << "s2: " << s2.toString() << endl;
+    //cout << "s1: " << s1.toString() << endl;
+    //cout << "Before:\n" << "s2: " << s2.toString() << endl;
     s2 = s1;
     assert(s1.getId() != s2.getId());
     assert(s1.maxSize() == s2.maxSize());
     assert(s1.currentSize() == s2.currentSize());
 
-    cout << "After:\n" << "s2: " << s2.toString() << endl;
+    //cout << "After:\n" << "s2: " << s2.toString() << endl;
 
     cout << "\nPassed" << endl;
 }
@@ -176,7 +168,7 @@ static void testHeapInitialisation()
 {
     Stack* s1 = new Stack();
     assert(s1 != nullptr);
-    cout << s1->toString() << endl;
+    //cout << s1->toString() << endl;
     delete s1;
 
     cout << "\nPassed" << endl;
@@ -189,7 +181,7 @@ static void testHeapValues()
     Stack* s1 = new Stack(5);
     assert(s1->maxSize() == 5);
     assert(s1->currentSize() == 0);
-    cout << "s1: " << s1->toString() << endl;
+    //cout << "s1: " << s1->toString() << endl;
     delete s1;
 
     cout << "\nPassed" << endl;
@@ -200,17 +192,17 @@ static void testHeapTopVal()
 {
     Stack* s1 = new Stack();
     assert(s1->topVal() == NULL);
-    cout << "Top value: " << to_string(s1->topVal()) << endl;
+    //cout << "Top value: " << to_string(s1->topVal()) << endl;
     s1->push(7);
     assert(s1->topVal() == 7);
-    cout << "Top value: " << to_string(s1->topVal()) << endl;
+    //cout << "Top value: " << to_string(s1->topVal()) << endl;
     s1->push(8);
     assert(s1->topVal() == 8);
-    cout << "Top value: " << to_string(s1->topVal()) << endl;
+    //cout << "Top value: " << to_string(s1->topVal()) << endl;
     s1->push(9);
     assert(s1->topVal() == 9);
-    cout << "Top value: " << to_string(s1->topVal()) << endl;
-    cout << s1->toString() << endl;
+    //cout << "Top value: " << to_string(s1->topVal()) << endl;
+    //cout << s1->toString() << endl;
 
     delete s1;
 
@@ -228,7 +220,7 @@ static void testHeapPush()
     s1->push(3);
     assert(s1->topVal() == 2);
     assert(s1->currentSize() == 2);
-    cout << "s1: " << s1->toString() << endl;
+    //cout << "s1: " << s1->toString() << endl;
 
     delete s1;
 
@@ -246,7 +238,7 @@ static void testHeapPop()
     assert(s1->topVal() == 3);
     s1->pop();
     assert(s1->topVal() == 2);
-    cout << "s1: " << s1->toString() << endl;
+    //cout << "s1: " << s1->toString() << endl;
 
     delete s1;
 
@@ -261,7 +253,7 @@ static void testingStackArgument(Stack stackIn)
     assert(stackIn.topVal() == 1);
     stackIn.push(2);
     assert(stackIn.topVal() == 2);
-    cout << "Passed in stack on stack: " << stackIn.toString() << endl;
+    //cout << "Passed in stack on stack: " << stackIn.toString() << endl;
 }
 
 // 17.2 - Passing in stack on heap as argument
@@ -272,7 +264,7 @@ static void testingHeapArgument(Stack* stackIn)
     assert(stackIn->topVal() == 1);
     stackIn->push(2);
     assert(stackIn->topVal() == 2);
-    cout << "Passed in stack on heap: " << stackIn->toString() << endl;
+    //cout << "Passed in stack on heap: " << stackIn->toString() << endl;
 }
 
 // 17 - Passing to function
@@ -307,7 +299,7 @@ static void testReturningStack()
     s1.push(1);
     assert(s1.topVal() == 1);
   
-    cout << "Returned from function: " << s1.toString() << endl;
+    //cout << "Returned from function: " << s1.toString() << endl;
 
     cout << "\nPassed" << endl;
 }
@@ -372,9 +364,8 @@ void runAllTests()
 
     cout << "\n--------------------------\n" << endl;
 
-    cout << "8: Checking const info for all instances" << endl;
-    testConstInfo();
-
+    cout << "8: Checking const info for all instances\nRemoved" << endl;
+    
     cout << "\n--------------------------\n" << endl;
 
     cout << "9: Checking static ID" << endl;
@@ -430,10 +421,3 @@ void runAllTests()
     cout << "19: Testing chained assignment" << endl;
     testChainedAssignment();
 }
-
-/*
-int main()
-{
-    runAllTests();
-}
-*/

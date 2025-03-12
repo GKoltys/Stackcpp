@@ -1,38 +1,33 @@
 #include "Stack.h"
-#include <iostream>
 
 using namespace std;
 
 int Stack::staticId = 1; // Initialising static var
 
-Stack::Stack() : _info("This is a stack") // Default
+Stack::Stack() // Default
 {
     _id = staticId++;
     _stackSizer = 10;
     std::vector<int> _stack;
-    cout << "Stack created" << endl;
 }
 
-Stack::Stack(int stackSizer) : _info("This is a stack") // Explicit
+Stack::Stack(int stackSizer) // Explicit
 {
     _id = staticId++;
     _stackSizer = stackSizer;
     std::vector<int> _stack;
-    cout << "Stack created" << endl;
 }
 
 Stack::~Stack() // Destructor
 {
-    cout << "Stack destroyed" << endl;
 }
 
 // Copy concstructor
-Stack::Stack(const Stack& original) : _info("This is a stack")
+Stack::Stack(const Stack& original)
 {
     _id = original._id;
     _stackSizer = original._stackSizer;
     _stack = original._stack;
-    cout << "Stack copy created" << endl;
 }
 
 // Assignment operator
@@ -42,7 +37,6 @@ Stack& Stack::operator=(const Stack& original)
     {
         _stackSizer = original._stackSizer;
         _stack = original._stack;
-        cout << "Stack data copied over" << endl;
     }
     return *this; // For cascading
 }
@@ -50,25 +44,17 @@ Stack& Stack::operator=(const Stack& original)
 // Push to end for simulating a LIFO system
 void Stack::push(int element)
 {
-    if (isFull())
-    {
-        cout << "Stack is full" << endl;
-    } else 
+    if (!isFull())
     {
         _stack.push_back(element);
-        cout << "Element '" << to_string(element) << "' pushed to id: " << to_string(_id) << endl;
     }
 }
 
 // Pop from end to simulate a LIFO system
 void Stack::pop()
 {
-    if (isEmpty())
+    if (!isEmpty())
     {
-        cout << "Stack is empty. There is nothing to pop!" << endl;
-    } else
-    {
-        cout << "Element '" << to_string(topVal()) << "' popped from id: " << to_string(_id) << endl;
         _stack.pop_back();
     }
 }
@@ -128,34 +114,7 @@ std::vector<int> Stack::getStack()
     return _stack;
 }
 
-string Stack::getInfo()
-{
-    return _info;
-}
-
 int Stack::getId() const
 {
     return _id;
 }
-
-// toString
-string Stack::toString()
-{
-    return "\n" + _info + "\n" + "Stack ID: " + to_string(_id) + "\n" + "Stack max size: " + to_string(_stackSizer) + "\n" + "Current stack size: " + to_string(currentSize()) + "\n";
-}
-
-/*
-int main()
-{
-    
-    Stack s1, s2;
-    cout << s1.toString() << endl;
-    cout << s2.toString() << endl;
-
-    Stack s3(5), s4(20);
-    cout << s3.toString() << endl;
-    cout << s4.toString() << endl;
-    return 0;
-    
-}
-*/
