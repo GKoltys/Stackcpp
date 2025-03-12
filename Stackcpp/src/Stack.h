@@ -20,20 +20,20 @@ class Stack
         void pop();
         
         // Information
-        int topVal();
-        int maxSize();
-        int currentSize();
-        bool isFull();
-        bool isEmpty();
+        int topVal() const;
+        int maxSize() const;
+        int currentSize() const;
+        bool isFull() const;
+        bool isEmpty() const;
         int getId() const;
+        int getStackSizer() const;
 
     protected:
-        int getStackSizer();
-        std::vector<int> getStack();
+        std::vector<int> getStack() const;
 
     private:
         static int staticId;
-        int _id;
+        const int _id;
         int _stackSizer;
         std::vector<int> _stack;
 };

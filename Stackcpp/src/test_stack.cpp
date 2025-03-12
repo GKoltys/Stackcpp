@@ -108,7 +108,7 @@ static void testPopEmpty()
     assert(s1.currentSize() == 0);
     //cout << s1.toString() << endl;
 
-    cout << "\n Passed" << endl;
+    cout << "\nPassed" << endl;
 }
 
 // 8 - Testing the constant parameter across multiple objects

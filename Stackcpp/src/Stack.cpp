@@ -4,17 +4,13 @@ using namespace std;
 
 int Stack::staticId = 1; // Initialising static var
 
-Stack::Stack() // Default
+Stack::Stack() : _id(staticId++), _stackSizer(10) // Default
 {
-    _id = staticId++;
-    _stackSizer = 10;
     std::vector<int> _stack;
 }
 
-Stack::Stack(int stackSizer) // Explicit
+Stack::Stack(int stackSizer) : _id(staticId++), _stackSizer(stackSizer) // Explicit
 {
-    _id = staticId++;
-    _stackSizer = stackSizer;
     std::vector<int> _stack;
 }
 
@@ -23,12 +19,7 @@ Stack::~Stack() // Destructor
 }
 
 // Copy concstructor
-Stack::Stack(const Stack& original)
-{
-    _id = original._id;
-    _stackSizer = original._stackSizer;
-    _stack = original._stack;
-}
+Stack::Stack(const Stack& original) : _id(original._id), _stackSizer(original._stackSizer), _stack(original._stack) {}
 
 // Assignment operator
 Stack& Stack::operator=(const Stack& original)
@@ -60,7 +51,7 @@ void Stack::pop()
 }
 
 // Get value at the top of the stack (last element)
-int Stack::topVal()
+int Stack::topVal() const
 {
     if (isEmpty())
     {
@@ -70,19 +61,19 @@ int Stack::topVal()
 }
 
 // Get max size of the stack determined at construction (default 10)
-int Stack::maxSize()
+int Stack::maxSize() const
 {
     return _stackSizer;
 }
 
 // Get current size (element count)
-int Stack::currentSize()
+int Stack::currentSize() const
 {
     return _stack.size();
 }
 
 // Check if the stack is full
-bool Stack::isFull()
+bool Stack::isFull() const
 {
     if (currentSize() == maxSize())
     {
@@ -93,7 +84,7 @@ bool Stack::isFull()
 }
 
 // Check if stack is empty
-bool Stack::isEmpty()
+bool Stack::isEmpty() const
 {
     if (currentSize() == 0) 
     {
@@ -104,12 +95,12 @@ bool Stack::isEmpty()
 }
 
 // Getters
-int Stack::getStackSizer()
+int Stack::getStackSizer() const
 {
     return _stackSizer;
 }
 
-std::vector<int> Stack::getStack()
+std::vector<int> Stack::getStack() const
 {
     return _stack;
 }
