@@ -1,4 +1,6 @@
 #include "Stack.h"
+#include <iostream>
+
 
 using namespace std;
 
@@ -7,16 +9,19 @@ int Stack::staticId = 1; // Initialising static var
 Stack::Stack() : _id(staticId++), _maxSize(10), _currentSize(0) // Default
 {
     _stack = new int[_maxSize];
+    cout << "Constructor" << endl;
 }
 
 Stack::Stack(int stackSizer) : _id(staticId++), _maxSize(stackSizer), _currentSize(0) // Explicit
 {
     _stack = new int[_maxSize];
+    cout << "Explicit Constructor" << endl;
 }
 
 Stack::~Stack() // Destructor
 {
     delete[] _stack;
+    cout << "Destructor" << endl;
 }
 
 // Copy constructor
@@ -26,11 +31,13 @@ Stack::Stack(const Stack& original) : _id(original._id), _maxSize(original._maxS
     {
         _stack[i] = original._stack[i];
     }
+    cout << "Copy Constructor" << endl;
 }
 
 // Assignment operator
 Stack& Stack::operator=(const Stack& original)
 {
+    cout << "Operator assignment" << endl;
     if (&original != this)
         delete[] _stack;
     {
