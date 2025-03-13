@@ -69,23 +69,13 @@ void Stack::pop()
 // Check if the stack is full
 bool Stack::isFull() const
 {
-    if (_currentSize == _maxSize)
-    {
-        return true;
-    }
-
-    return false;
+    return _currentSize == _maxSize;
 }
 
 // Check if stack is empty
 bool Stack::isEmpty() const
 {
-    if (_currentSize == 0)
-    {
-        return true;
-    }
-
-    return false;
+    return _currentSize == 0;
 }
 
 // Get value at the top of the stack (last element)
