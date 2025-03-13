@@ -7,7 +7,7 @@
 using namespace std;
 
 // 1 - Testing stack initialisation using default constructor
-static void testCreateStack()
+void testCreateStack()
 {
     Stack s1, s2;
     //cout << s1.toString() << endl;
@@ -19,7 +19,7 @@ static void testCreateStack()
 }
 
 // 2 - Testing stack initialisation using explicit constructor
-static void testCreateStackExplicit()
+void testCreateStackExplicit()
 {
     Stack s1(5), s2(20);
     //cout << s1.toString() << endl;
@@ -31,7 +31,7 @@ static void testCreateStackExplicit()
 }
 
 // 3 - Testing the top value of a stack
-static void testTopVal()
+void testTopVal()
 {
     Stack s1;
     //cout << "Top value: " << to_string(s1.topVal()) << endl;
@@ -51,7 +51,7 @@ static void testTopVal()
 }
 
 // 4 - Testing pushing elements in to an object
-static void testPush()
+void testPush()
 {
     Stack s1;
     s1.push(1);
@@ -69,7 +69,7 @@ static void testPush()
 }
 
 // 5 - Testing pushing elements into a full stack
-static void testPushFull()
+void testPushFull()
 {
     Stack s1(2);
     s1.push(1);
@@ -83,7 +83,7 @@ static void testPushFull()
 }
 
 // 6 - Testing popping elements from a populated stack
-static void testPop()
+void testPop()
 {
     Stack s1;
     s1.push(1);
@@ -102,7 +102,7 @@ static void testPop()
 }
 
 // 7 - Testing popping elements from an empty stack
-static void testPopEmpty()
+void testPopEmpty()
 {
     Stack s1;
     s1.pop();
@@ -116,7 +116,7 @@ static void testPopEmpty()
 // removed
 
 // 9 - Testing the incrementation of a static variable across multiple objects
-static void testStaticId()
+void testStaticId()
 {
     Stack s1, s2, s3;
     assert(s2.getId() == (s1.getId() + 1));
@@ -130,7 +130,7 @@ static void testStaticId()
 }
 
 // 10 - Testing copying an object over to another using a constructor
-static void testCopyingConstructor() {
+void testCopyingConstructor() {
     Stack s1(8);
     s1.push(1);
     s1.push(2);
@@ -142,7 +142,7 @@ static void testCopyingConstructor() {
 
 
 // 11 - Testing assigning parameters from one object to another
-static void testAssignmentOperator()
+void testAssignmentOperator()
 {
     cout << "num 11 began" << endl;
     Stack s1(20), s2(5);
@@ -161,7 +161,7 @@ static void testAssignmentOperator()
 }
 
 // 12 - Testing initialisation on the heap
-static void testHeapInitialisation()
+void testHeapInitialisation()
 {
     Stack* s1 = new Stack();
     assert(s1 != nullptr);
@@ -173,7 +173,7 @@ static void testHeapInitialisation()
 
 // 13 - Verifying default values on the heap
 //    - Uses explicit constructor
-static void testHeapValues()
+void testHeapValues()
 {
     Stack* s1 = new Stack(5);
     assert(s1->getMaxSize() == 5);
@@ -185,7 +185,7 @@ static void testHeapValues()
 }
 
 // 14 - Testing the top value of a stack on the heap
-static void testHeapTopVal()
+void testHeapTopVal()
 {
     Stack* s1 = new Stack();
     assert(s1->topVal() == -1);
@@ -208,7 +208,7 @@ static void testHeapTopVal()
 
 // 15 - Testing pushing on the heap
 //    - Pushing to a full stack
-static void testHeapPush()
+void testHeapPush()
 {
     Stack* s1 = new Stack(2);
     s1->push(1);
@@ -226,7 +226,7 @@ static void testHeapPush()
 
 // 16 - Testing popping on the heap
 //    - Popping to empty stack
-static void testHeapPop()
+void testHeapPop()
 {
     Stack* s1 = new Stack();
     s1->push(1);
@@ -243,7 +243,7 @@ static void testHeapPop()
 }
 
 // 17.1 - Passing in stack on stack as argument
-static void testingStackArgument(Stack stackIn)
+void testingStackArgument(Stack stackIn)
 {
     cout << "Stack passed in" << endl;
     assert(stackIn.getMaxSize() == 10);
@@ -254,7 +254,7 @@ static void testingStackArgument(Stack stackIn)
 }
 
 // 17.2 - Passing in stack on heap as argument
-static void testingHeapArgument(Stack* stackIn)
+void testingHeapArgument(Stack* stackIn)
 {
     cout << "Stack passed in" << endl;
     assert(stackIn->getMaxSize() == 10);
@@ -265,7 +265,7 @@ static void testingHeapArgument(Stack* stackIn)
 }
 
 // 17 - Passing to function
-static void testPassingAsArgument()
+void testPassingAsArgument()
 {
     Stack s1;
     Stack* s2 = new Stack();
@@ -289,7 +289,7 @@ Stack createStackObj(int maxSizeIn = 10)
 }
 
 // 18 - Initialise Stack using function and return it
-static void testReturningStack()
+void testReturningStack()
 {   
     Stack s1 = createStackObj(); // Assign a stack to a variable using the output of another function
     assert(s1.getId() != NULL);
@@ -303,7 +303,7 @@ static void testReturningStack()
 }
 
 // Testing chained assignment
-static void testChainedAssignment()
+void testChainedAssignment()
 {
     Stack s1, s2, s3;
 
