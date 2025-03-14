@@ -131,11 +131,19 @@
     <ClCompile Include="src\Stack.cpp" />
     <ClCompile Include="src\StackLogger.cpp" />
     <ClCompile Include="src\test_stack.cpp" />
+    <ClCompile Include="Test.cpp" />
+    <ClCompile Include="TestOnHeap.cpp" />
+    <ClCompile Include="TestOnStack.cpp" />
+    <ClCompile Include="TestSuite.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\StackLogger.h" />
     <ClInclude Include="src\test_stack.h" />
     <ClInclude Include="src\Stack.h" />
+    <ClInclude Include="Test.h" />
+    <ClInclude Include="TestOnHeap.h" />
+    <ClInclude Include="TestOnStack.h" />
+    <ClInclude Include="TestSuite.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
