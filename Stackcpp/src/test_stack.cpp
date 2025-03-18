@@ -5,7 +5,7 @@
 #include "test_stack.h"
 #include "StackLogger.h"
 
-#define SL StackLogger // Macro
+using SL = StackLogger; // Macro
 
 using namespace std;
 

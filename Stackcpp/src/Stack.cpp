@@ -6,19 +6,22 @@ using namespace std;
 
 int Stack::staticId = 1; // Initialising static var
 
-Stack::Stack() : _id(staticId++), _maxSize(10), _currentSize(0) // Default
+// Default
+Stack::Stack() : _id(staticId++), _maxSize(10), _currentSize(0)
 {
 	_stack = new int[_maxSize];
 	cout << "Constructor" << endl;
 }
 
-Stack::Stack(int stackSizer) : _id(staticId++), _maxSize(stackSizer), _currentSize(0) // Explicit
+// Explicit
+Stack::Stack(int maxSize) : _id(staticId++), _maxSize(maxSize), _currentSize(0)
 {
 	_stack = new int[_maxSize];
 	cout << "Explicit Constructor" << endl;
 }
 
-Stack::~Stack() // Destructor
+// Destructor
+Stack::~Stack()
 {
 	delete[] _stack;
 	cout << "Destructor" << endl;
@@ -40,8 +43,8 @@ Stack& Stack::operator=(const Stack& original)
 {
 	cout << "Operator assignment" << endl;
 	if (&original != this)
-		delete[] _stack;
 	{
+		delete[] _stack;
 		_maxSize = original._maxSize;
 		_currentSize = original._currentSize;
 		_stack = new int[_maxSize];

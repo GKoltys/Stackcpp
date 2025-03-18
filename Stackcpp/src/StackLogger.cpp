@@ -21,7 +21,7 @@ void StackLogger::logPop(const Stack& stack)
 
 void StackLogger::logTopVal(const Stack& stack)
 {
-	cout << "Value at top of stack " << stack.getId() <<  ": " << stack.topVal() << endl;
+	cout << "Value at top of stack " << stack.getId() << ": " << stack.topVal() << endl;
 }
 
 void StackLogger::logId(const Stack& stack)

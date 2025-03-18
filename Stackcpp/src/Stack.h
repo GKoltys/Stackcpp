@@ -6,7 +6,7 @@ class Stack
 public:
 	// Constructors/Destructors
 	Stack();
-	Stack(int stackSizer);
+	Stack(int maxSize);
 	~Stack();
 
 	// Copying
