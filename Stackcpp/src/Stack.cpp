@@ -1,10 +1,9 @@
 #include "Stack.h"
 #include <iostream>
 
-
 using namespace std;
 
-int Stack::staticId = 1; // Initialising static var
+int Stack::staticId = 1;
 
 // Default
 Stack::Stack() : _id(staticId++), _maxSize(10), _currentSize(0)

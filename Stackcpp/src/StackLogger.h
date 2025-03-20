@@ -1,23 +1,16 @@
 #ifndef STACK_LOGGER_H
 #define STACK_LOGGER_H
 
-#include "Stack.h"
 #include <iostream>
-#include <string>
+
+class Stack;
 
 class StackLogger
 {
 public:
-	static void logInit(const Stack& stack);
-	static void logPush(const Stack& stack, int value);
-	static void logPop(const Stack& stack);
-	static void logTopVal(const Stack& stack);
-	static void logId(const Stack& stack);
-	static void logMaxSize(const Stack& stack);
-	static void logCurrentSize(const Stack& stack);
-	static void logCopyCtor(const Stack& stack);
-	static void logAssOp(const Stack& stack, const Stack& stack2);
-	static void logState(const Stack& stack);
+	void log(const std::string& message);
+	void log(const std::string& message, const std::string& level);
+	std::string getDateTime();
 };
 
 #endif

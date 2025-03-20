@@ -5,20 +5,19 @@
 #include "test_stack.h"
 #include "StackLogger.h"
 
-using SL = StackLogger; // Macro
-
 using namespace std;
+using SL = StackLogger;
+
+SL logger;
 
 // 1 - Testing stack initialisation using default constructor
 void testCreateStack()
 {
+	logger.log("This is the first test!!!!");
 	Stack s1, s2;
-	SL::logInit(s1);
-	SL::logInit(s2);
+	logger.log("Initialised two stacks: s1 and s2", "INFO");
 	assert(s1.getMaxSize() == 10);
 	assert(s2.getMaxSize() == 10);
-	SL::logState(s1);
-	SL::logState(s2);
 
 	cout << "\nPassed" << endl;
 }
@@ -27,12 +26,8 @@ void testCreateStack()
 void testCreateStackExplicit()
 {
 	Stack s1(5), s2(20);
-	SL::logInit(s1);
-	SL::logInit(s2);
 	assert(s1.getMaxSize() == 5);
 	assert(s2.getMaxSize() == 20);
-	SL::logState(s1);
-	SL::logState(s2);
 
 	cout << "\nPassed" << endl;
 }
@@ -41,18 +36,13 @@ void testCreateStackExplicit()
 void testTopVal()
 {
 	Stack s1;
-	SL::logInit(s1);
 	assert(s1.topVal() == -1);
 	s1.push(7);
-	SL::logPush(s1, 7);
 	assert(s1.topVal() == 7);
 	s1.push(8);
-	SL::logPush(s1, 8);
 	assert(s1.topVal() == 8);
 	s1.push(9);
-	SL::logPush(s1, 9);
 	assert(s1.topVal() == 9);
-	SL::logState(s1);
 
 	cout << "\nPassed" << endl;
 }
@@ -61,21 +51,15 @@ void testTopVal()
 void testPush()
 {
 	Stack s1;
-	SL::logInit(s1);
 	s1.push(1);
-	SL::logPush(s1, 1);
 	assert(s1.topVal() == 1);
 	s1.push(2);
-	SL::logPush(s1, 2);
 	assert(s1.topVal() == 2);
 	s1.push(3);
-	SL::logPush(s1, 3);
 	assert(s1.topVal() == 3);
 	s1.push(5);
-	SL::logPush(s1, 4);
 	assert(s1.topVal() == 5);
 	assert(s1.getCurrentSize() == 4);
-	SL::logState(s1);
 
 	cout << "\nPassed" << endl;
 }
@@ -84,18 +68,13 @@ void testPush()
 void testPushFull()
 {
 	Stack s1(2);
-	SL::logInit(s1);
 	s1.push(1);
-	SL::logPush(s1, 1);
 	s1.push(2);
-	SL::logPush(s1, 2);
 	s1.push(3);
-	SL::logPush(s1, 3);
 	cout << "Stack is full" << endl;
 
 	assert(s1.getMaxSize() == 2);
 	assert(s1.getCurrentSize() == 2);
-	SL::logState(s1);
 
 	cout << "\nPassed" << endl;
 }
@@ -104,23 +83,16 @@ void testPushFull()
 void testPop()
 {
 	Stack s1;
-	SL::logInit(s1);
 	s1.push(1);
-	SL::logPush(s1, 1);
 	s1.push(2);
-	SL::logPush(s1, 2);
 	s1.push(3);
-	SL::logPush(s1, 3);
 	assert(s1.topVal() == 3);
 	s1.pop();
-	SL::logPop(s1);
 	assert(s1.getCurrentSize() == 2);
 	assert(s1.topVal() == 2);
 	s1.pop();
-	SL::logPop(s1);
 	assert(s1.getCurrentSize() == 1);
 	assert(s1.topVal() == 1);
-	SL::logState(s1);
 
 	cout << "\nPassed" << endl;
 }
@@ -129,11 +101,9 @@ void testPop()
 void testPopEmpty()
 {
 	Stack s1;
-	SL::logInit(s1);
 	s1.pop();
 	cout << "Stack is empty, nothing to pop!" << endl;
 	assert(s1.getCurrentSize() == 0);
-	SL::logState(s1);
 
 	cout << "\nPassed" << endl;
 }
@@ -142,33 +112,21 @@ void testPopEmpty()
 void testStaticId()
 {
 	Stack s1, s2, s3;
-	SL::logInit(s1);
-	SL::logInit(s2);
-	SL::logInit(s3);
 	assert(s2.getId() == (s1.getId() + 1));
 	assert(s3.getId() == (s2.getId() + 1));
 	assert(s1.getId() == (s3.getId() - 2));
-	SL::logState(s1);
-	SL::logState(s2);
-	SL::logState(s3);
 	cout << "\nPassed" << endl;
 }
 
 // 9 - Testing copying an object over to another using a constructor
 void testCopyingConstructor() {
 	Stack s1(8);
-	SL::logInit(s1);
 	s1.push(1);
-	SL::logPush(s1, 1);
 	s1.push(2);
-	SL::logPush(s1, 2);
 	Stack s2 = s1;
-	SL::logCopyCtor(s1);
 	assert(s1.getId() == s2.getId());
 	assert(s1.getMaxSize() == s2.getMaxSize());
 	assert(s1.getCurrentSize() == s2.getCurrentSize());
-	SL::logState(s1);
-	SL::logState(s2);
 }
 
 
@@ -176,28 +134,17 @@ void testCopyingConstructor() {
 void testAssignmentOperator()
 {
 	Stack s1(20), s2(5);
-	SL::logInit(s1);
-	SL::logInit(s2);
 	s1.push(1);
 	s1.push(2);
-	SL::logPush(s1, 1);
-	SL::logPush(s1, 2);
 	cout << "\ns1: " << endl;
-	SL::logState(s1);
-	SL::logTopVal(s1);
 	cout << "\nBefore:\n" << "s2: " << endl;
-	SL::logState(s2);
-	SL::logTopVal(s2);
 	cout << endl;
 	s2 = s1;
-	SL::logAssOp(s1, s2);
 	assert(s1.getId() != s2.getId());
 	assert(s1.getMaxSize() == s2.getMaxSize());
 	assert(s1.getCurrentSize() == s2.getCurrentSize());
 
 	cout << "\nAfter:\n" << "s2: " << endl;
-	SL::logState(s2);
-	SL::logTopVal(s2);
 
 	cout << "\nPassed" << endl;
 }
@@ -206,9 +153,7 @@ void testAssignmentOperator()
 void testHeapInitialisation()
 {
 	Stack* s1 = new Stack();
-	SL::logInit(*s1);
 	assert(s1 != nullptr);
-	SL::logState(*s1);
 	delete s1;
 
 	cout << "\nPassed" << endl;
@@ -219,10 +164,8 @@ void testHeapInitialisation()
 void testHeapValues()
 {
 	Stack* s1 = new Stack(5);
-	SL::logInit(*s1);
 	assert(s1->getMaxSize() == 5);
 	assert(s1->getCurrentSize() == 0);
-	SL::logState(*s1);
 	delete s1;
 
 	cout << "\nPassed" << endl;
@@ -232,20 +175,13 @@ void testHeapValues()
 void testHeapTopVal()
 {
 	Stack* s1 = new Stack();
-	SL::logInit(*s1);
 	assert(s1->topVal() == -1);
-	SL::logTopVal(*s1);
 	s1->push(7);
-	SL::logPush(*s1, 7);
 	assert(s1->topVal() == 7);
 	s1->push(8);
 	assert(s1->topVal() == 8);
-	SL::logPush(*s1, 8);
 	s1->push(9);
 	assert(s1->topVal() == 9);
-	SL::logPush(*s1, 9);
-	SL::logTopVal(*s1);
-	SL::logState(*s1);
 
 	delete s1;
 
@@ -257,18 +193,13 @@ void testHeapTopVal()
 void testHeapPush()
 {
 	Stack* s1 = new Stack(2);
-	SL::logInit(*s1);
 	s1->push(1);
-	SL::logPush(*s1, 1);
 	s1->push(2);
-	SL::logPush(*s1, 2);
 	assert(s1->topVal() == 2);
 	s1->push(3);
-	SL::logPush(*s1, 3);
 	cout << "Stack is full" << endl;
 	assert(s1->topVal() == 2);
 	assert(s1->getCurrentSize() == 2);
-	SL::logState(*s1);
 
 	delete s1;
 
@@ -280,19 +211,13 @@ void testHeapPush()
 void testHeapPop()
 {
 	Stack* s1 = new Stack();
-	SL::logInit(*s1);
 	s1->push(1);
-	SL::logPush(*s1, 1);
 	s1->push(2);
-	SL::logPush(*s1, 2);
 	s1->pop();
-	SL::logPop(*s1);
 	assert(s1->topVal() == 1);
 	s1->pop();
-	SL::logPop(*s1);
 	cout << "Stack is empty, nothing to pop!" << endl;
 	assert(s1->topVal() == -1);
-	SL::logState(*s1);
 
 	delete s1;
 
@@ -306,9 +231,7 @@ void testingStackArgument(Stack stackIn)
 	assert(stackIn.getMaxSize() == 10);
 	assert(stackIn.topVal() == 1);
 	stackIn.push(2);
-	SL::logPush(stackIn, 2);
 	assert(stackIn.topVal() == 2);
-	SL::logState(stackIn);
 }
 
 // 16.2 - Passing in stack on heap as argument
@@ -318,22 +241,16 @@ void testingHeapArgument(Stack* stackIn)
 	assert(stackIn->getMaxSize() == 10);
 	assert(stackIn->topVal() == 1);
 	stackIn->push(2);
-	SL::logPush(*stackIn, 2);
 	assert(stackIn->topVal() == 2);
-	SL::logState(*stackIn);
 }
 
 // 16 - Passing to function
 void testPassingAsArgument()
 {
 	Stack s1;
-	SL::logInit(s1);
 	Stack* s2 = new Stack();
-	SL::logInit(*s2);
 	s1.push(1);
-	SL::logPush(s1, 1);
 	s2->push(1);
-	SL::logPush(*s2, 1);
 	testingStackArgument(s1); // Passing in a Stack on the stack to a function
 	cout << endl;
 	testingHeapArgument(s2);  // Passing in a Stack on the heap to a function
@@ -355,15 +272,12 @@ Stack createStackObj(int maxSizeIn = 10)
 void testReturningStack()
 {
 	Stack s1 = createStackObj(); // Assign a stack to a variable using the output of another function
-	SL::logInit(s1);
 	assert(s1.getId() != NULL);
 	assert(s1.getMaxSize() == 10);
 	s1.push(1);
-	SL::logPush(s1, 1);
 	assert(s1.topVal() == 1);
 
 	cout << "Returned from function: " << endl;
-	SL::logState(s1);
 
 	cout << "\nPassed" << endl;
 }
@@ -372,21 +286,13 @@ void testReturningStack()
 void testChainedAssignment()
 {
 	Stack s1, s2, s3;
-	SL::logInit(s1);
-	SL::logInit(s2);
-	SL::logInit(s3);
 
 	s3.push(1);
-	SL::logPush(s3, 1);
 	s3.push(2);
-	SL::logPush(s3, 2);
 	s3.push(3);
-	SL::logPush(s3, 3);
 
 	// Chained assignment
 	s1 = s2 = s3;
-	SL::logAssOp(s2, s1);
-	SL::logAssOp(s3, s2);
 
 	// Should have same top value
 	assert(s1.topVal() == s2.topVal() && s2.topVal() == s3.topVal());
@@ -394,12 +300,8 @@ void testChainedAssignment()
 	assert(s1.getCurrentSize() == s2.getCurrentSize() && s2.getCurrentSize() == s3.getCurrentSize());
 
 	s1.pop();
-	SL::logPop(s1);
 	assert(s1.topVal() != s2.topVal());  // s2 should be unchanged
 
-	SL::logState(s1);
-	SL::logState(s2);
-	SL::logState(s3);
 
 	cout << "\nPassed" << endl;
 }

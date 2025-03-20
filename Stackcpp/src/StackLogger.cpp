@@ -1,55 +1,31 @@
 #include <iostream>
+#include <iomanip>
+#include <ctime>
+#include <sstream>
 #include <string>
 #include "StackLogger.h"
+#include "Stack.h"
 
 using namespace std;
 
-void StackLogger::logInit(const Stack& stack)
+void StackLogger::log(const std::string& message)
 {
-	cout << "Stack " << stack.getId() << " initialised" << endl;
+	cout << getDateTime() << " " + message << endl;
 }
 
-void StackLogger::logPush(const Stack& stack, int value)
+void StackLogger::log(const std::string& message, const string& level)
 {
-	cout << "Element " << value << " pushed to top of stack " << stack.getId() << endl;
+    cout << getDateTime() << " [" + level + "] " << message << endl;
 }
 
-void StackLogger::logPop(const Stack& stack)
+string StackLogger::getDateTime()
 {
-	cout << "Element popped from " << stack.getId() << endl;
-}
+    time_t now = time(nullptr);
+    tm localTime;
 
-void StackLogger::logTopVal(const Stack& stack)
-{
-	cout << "Value at top of stack " << stack.getId() << ": " << stack.topVal() << endl;
-}
+    localtime_s(&localTime, &now);
 
-void StackLogger::logId(const Stack& stack)
-{
-	cout << "Stack id: " << stack.getId() << endl;
-}
-
-void StackLogger::logMaxSize(const Stack& stack)
-{
-	cout << "Stack " << stack.getId() << " maximum capacity: " << stack.getMaxSize() << endl;
-}
-
-void StackLogger::logCurrentSize(const Stack& stack)
-{
-	cout << "Stack " << stack.getId() << " current size: " << stack.getCurrentSize() << endl;
-}
-
-void StackLogger::logCopyCtor(const Stack& stack)
-{
-	cout << "Stack " << stack.getId() << " copied over" << endl;
-}
-
-void StackLogger::logAssOp(const Stack& stack, const Stack& stack2)
-{
-	cout << "Stack " << stack.getId() << "'s values assigned to " << stack2.getId() << endl;
-}
-
-void StackLogger::logState(const Stack& stack)
-{
-	cout << "\nStack ID: " << stack.getId() << "\nStack max size: " << stack.getMaxSize() << "\nCurrent stack size: " << stack.getCurrentSize() << endl;;
+    ostringstream oss;
+    oss << put_time(&localTime, "%Y-%m-%d %H:%M:%S");
+    return oss.str();
 }
