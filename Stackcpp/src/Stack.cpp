@@ -1,7 +1,12 @@
-#include "Stack.h"
 #include <iostream>
+#include <string>
+#include "Stack.h"
+#include "StackLogger.h"
 
 using namespace std;
+using SL = StackLogger;
+
+SL logger;
 
 int Stack::staticId = 1;
 
@@ -9,41 +14,42 @@ int Stack::staticId = 1;
 Stack::Stack() : _id(staticId++), _maxSize(10), _currentSize(0)
 {
 	_stack = new int[_maxSize];
-	cout << "Constructor" << endl;
+	logger.log("Constructor ID: " + to_string(_id), "DEBUG");
 }
 
 // Explicit
 Stack::Stack(int maxSize) : _id(staticId++), _maxSize(maxSize), _currentSize(0)
 {
 	_stack = new int[_maxSize];
-	cout << "Explicit Constructor" << endl;
+	logger.log("Explicit Constructor ID: " + to_string(_id), "DEBUG");
 }
 
 // Destructor
 Stack::~Stack()
 {
 	delete[] _stack;
-	cout << "Destructor" << endl;
+	logger.log("Destructor ID: " + to_string(_id), "DEBUG");
 }
 
 // Copy constructor
 Stack::Stack(const Stack& original) : _id(original._id)
 {
 	copyHelper(original);
-	cout << "Copy Constructor" << endl;
+	logger.log("Copy Constructor", "DEBUG");
 }
 
 // Assignment operator
 Stack& Stack::operator=(const Stack& original)
 {
-	cout << "Operator assignment" << endl;
+	logger.log("Operator Assignment", "DEBUG");
 	if (&original != this)
 	{
 		delete[] _stack;
 		copyHelper(original);
 	}
 
-	return *this; // For cascading
+	// For cascading
+	return *this;
 }
 
 // Copy helper to avoid code duplication
@@ -66,6 +72,11 @@ void Stack::push(int element)
 	{
 		_stack[_currentSize] = element;
 		_currentSize++;
+		logger.log("Element: " + to_string(element) + " pushed into ID: " + to_string(_id), "DEBUG");
+	}
+	else
+	{
+		logger.log("Stack is full!", "DEBUG");
 	}
 }
 
@@ -75,6 +86,11 @@ void Stack::pop()
 	if (!isEmpty())
 	{
 		_currentSize--;
+		logger.log("Element popped from: " + to_string(_id), "DEBUG");
+	}
+	else
+	{
+		logger.log("Stack is empty, nothing to pop from ID:" + to_string(_id), "DEBUG");
 	}
 }
 
