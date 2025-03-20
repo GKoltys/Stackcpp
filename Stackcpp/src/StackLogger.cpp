@@ -8,67 +8,145 @@
 
 using namespace std;
 
-StackLogger::StackLogger() {}
+StackLogger::StackLogger(const std::string& filename)
+{
+    logFile.open(filename, ios::trunc);
+    if (!logFile)
+    {
+        cerr << "Error: Could not open log file: " << filename << endl;
+    }
+}
 
-StackLogger::~StackLogger() {}
+StackLogger::~StackLogger()
+{
+    if (logFile.is_open())
+    {
+        logFile.close();
+    }
+}
 
 void StackLogger::log(const std::string& message)
 {
-	cout << "\n" + getDateTime() << " " + message << endl;
+	string logEntry = "\n" + getDateTime() + " " + message + "\n";
+
+    cout << logEntry << endl;
+
+    if (logFile.is_open()) {
+        logFile << logEntry << endl;
+    }
+    else
+    {
+        cerr << "Error: Log file is not open!" << endl;
+    }
 }
 
 void StackLogger::log(const std::string& message, const string& level)
 {
-    cout << "\n" + getDateTime() << " [" + level + "] " << message << endl;
+    string logEntry = "\n" + getDateTime() + " [" + level + "] " + message + "\n";
+
+    cout << logEntry << endl;
+
+    if (logFile.is_open())
+    {
+        logFile << logEntry;
+    }
+    else
+    {
+        cerr << "Error: Log file is not open!" << endl;
+    }
 }
 
 void StackLogger::startTestCase(const std::string& message)
 {
-    cout << "\n---- " + message + " ----" << endl;
+    string logEntry =  "\n---- " + message + " ----\n";
+
+    cout << logEntry << endl;
+
+    if (logFile.is_open())
+    {
+        logFile << logEntry;
+    }
+    else
+    {
+        cerr << "Error: Log file is not open!" << endl;
+    }
 }
 
 void StackLogger::startTestCase(const int testID, const std::string& message)
 {
-    cout << "\n---- Test Case " + to_string(testID) + ": " + message + " ----" << endl;
+    string logEntry =  "\n---- Test Case " + to_string(testID) + ": " + message + " ----" + "\n";
+
+    cout << logEntry << endl;
+
+    if (logFile.is_open()) {
+        logFile << logEntry;
+    }
+    else
+    {
+        cerr << "Error: Log file is not open!" << endl;
+    }
 }
 
 void StackLogger::stackDetails(const Stack& stack)
 {
-    cout << "\n" + getDateTime() << "\nStack ID: " + to_string(stack.getId())
+    string logEntry = "\n" + getDateTime() + "\nStack ID: " + to_string(stack.getId())
         + "\nMax Size: " + to_string(stack.getMaxSize())
         + "\nCurrent Size : " + to_string(stack.getCurrentSize())
         + "\nStack Content: [";
 
+    
     for (int i = 0; i < stack.getCurrentSize(); i++)
     {
-        cout << stack.getStack()[i];
+        logEntry.append(to_string(stack.getStack()[i]));
         if (i != stack.getCurrentSize() - 1)
         {
-            cout << ", ";
+            logEntry.append(", ");
         }
     }
 
-    cout << "]" << endl;
+    logEntry.append("]\n");
+
+    cout << logEntry << endl;
+
+    if (logFile.is_open())
+    {
+        logFile << logEntry;
+    }
+    else
+    {
+        cerr << "Error: Log file is not open!" << endl;
+    }
 }
 
 void StackLogger::stackDetails(const Stack* stack)
 {
-    cout << "\n" << getDateTime()
-        << "\nStack ID: " << to_string(stack->getId())
-        << "\nMax Size: " << to_string(stack->getMaxSize())
-        << "\nCurrent Size: " << to_string(stack->getCurrentSize())
-        << "\nStack Content: [";
+    string logEntry = "\n" + getDateTime() +
+        "\nStack ID: " + to_string(stack->getId()) +
+        "\nMax Size: " + to_string(stack->getMaxSize()) +
+        "\nCurrent Size: " + to_string(stack->getCurrentSize()) +
+        "\nStack Content: [";
 
     for (int i = 0; i < stack->getCurrentSize(); i++)
     {
-        cout << stack->getStack()[i];
+        logEntry.append(to_string(stack->getStack()[i]));
         if (i != stack->getCurrentSize() - 1)
         {
-            cout << ", ";
+            logEntry.append(", ");
         }
     }
 
-    cout << "]" << endl;
+    logEntry.append("]\n");
+
+    cout << logEntry << endl;
+
+    if (logFile.is_open())
+    {
+        logFile << logEntry;
+    }
+    else
+    {
+        cerr << "Error: Log file is not open!" << endl;
+    }
 }
 
 string StackLogger::getDateTime()

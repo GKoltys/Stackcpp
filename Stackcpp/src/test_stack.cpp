@@ -8,16 +8,14 @@
 using namespace std;
 using SL = StackLogger;
 
-SL testLogger;
-
 // 1 - Testing stack initialisation using default constructor
 void testCreateStack()
 {
 	Stack s1, s2;
 	assert(s1.getMaxSize() == 10);
 	assert(s2.getMaxSize() == 10);
-	testLogger.stackDetails(s1);
-	testLogger.stackDetails(s2);
+	logger.stackDetails(s1);
+	logger.stackDetails(s2);
 	cout << "\nPassed" << endl;
 }
 
@@ -27,8 +25,8 @@ void testCreateStackExplicit()
 	Stack s1(5), s2(20);
 	assert(s1.getMaxSize() == 5);
 	assert(s2.getMaxSize() == 20);
-	testLogger.stackDetails(s1);
-	testLogger.stackDetails(s2);
+	logger.stackDetails(s1);
+	logger.stackDetails(s2);
 	cout << "\nPassed" << endl;
 }
 
@@ -42,7 +40,7 @@ void testTopVal()
 	assert(s1.topVal() == 8);
 	s1.push(9);
 	assert(s1.topVal() == 9);
-	testLogger.stackDetails(s1);
+	logger.stackDetails(s1);
 	cout << "\nPassed" << endl;
 }
 
@@ -59,7 +57,7 @@ void testPush()
 	s1.push(5);
 	assert(s1.topVal() == 5);
 	assert(s1.getCurrentSize() == 4);
-	testLogger.stackDetails(s1);
+	logger.stackDetails(s1);
 	cout << "\nPassed" << endl;
 }
 
@@ -72,7 +70,7 @@ void testPushFull()
 	s1.push(3);
 	assert(s1.getMaxSize() == 2);
 	assert(s1.getCurrentSize() == 2);
-	testLogger.stackDetails(s1);
+	logger.stackDetails(s1);
 	cout << "\nPassed" << endl;
 }
 
@@ -90,7 +88,7 @@ void testPop()
 	s1.pop();
 	assert(s1.getCurrentSize() == 1);
 	assert(s1.topVal() == 1);
-	testLogger.stackDetails(s1);
+	logger.stackDetails(s1);
 	cout << "\nPassed" << endl;
 }
 
@@ -101,7 +99,7 @@ void testPopEmpty()
 	s1.pop();
 	//s1.topVal();
 	assert(s1.getCurrentSize() == 0);
-	testLogger.stackDetails(s1);
+	logger.stackDetails(s1);
 	cout << "\nPassed" << endl;
 }
 
@@ -112,9 +110,9 @@ void testStaticId()
 	assert(s2.getId() == (s1.getId() + 1));
 	assert(s3.getId() == (s2.getId() + 1));
 	assert(s1.getId() == (s3.getId() - 2));
-	testLogger.stackDetails(s1);
-	testLogger.stackDetails(s2);
-	testLogger.stackDetails(s3);
+	logger.stackDetails(s1);
+	logger.stackDetails(s2);
+	logger.stackDetails(s3);
 	cout << "\nPassed" << endl;
 }
 
@@ -127,8 +125,8 @@ void testCopyingConstructor() {
 	assert(s1.getId() == s2.getId());
 	assert(s1.getMaxSize() == s2.getMaxSize());
 	assert(s1.getCurrentSize() == s2.getCurrentSize());
-	testLogger.stackDetails(s1);
-	testLogger.stackDetails(s2);
+	logger.stackDetails(s1);
+	logger.stackDetails(s2);
 }
 
 
@@ -138,17 +136,17 @@ void testAssignmentOperator()
 	Stack s1(20), s2(5);
 	s1.push(1);
 	s1.push(2);
-	testLogger.log("s1:", "DEBUG");
-	testLogger.stackDetails(s1);
-	testLogger.log("s2 before:", "DEBUG");
-	testLogger.stackDetails(s2);
+	logger.log("s1:", "DEBUG");
+	logger.stackDetails(s1);
+	logger.log("s2 before:", "DEBUG");
+	logger.stackDetails(s2);
 	s2 = s1;
 	assert(s1.getId() != s2.getId());
 	assert(s1.getMaxSize() == s2.getMaxSize());
 	assert(s1.getCurrentSize() == s2.getCurrentSize());
 
-	testLogger.log("s2 after:", "DEBUG");
-	testLogger.stackDetails(s2);
+	logger.log("s2 after:", "DEBUG");
+	logger.stackDetails(s2);
 	cout << "\nPassed" << endl;
 }
 
@@ -157,7 +155,7 @@ void testHeapInitialisation()
 {
 	Stack* s1 = new Stack();
 	assert(s1 != nullptr);
-	testLogger.stackDetails(*s1);
+	logger.stackDetails(*s1);
 	delete s1;
 
 	cout << "\nPassed" << endl;
@@ -170,7 +168,7 @@ void testHeapValues()
 	Stack* s1 = new Stack(5);
 	assert(s1->getMaxSize() == 5);
 	assert(s1->getCurrentSize() == 0);
-	testLogger.stackDetails(*s1);
+	logger.stackDetails(*s1);
 	delete s1;
 
 	cout << "\nPassed" << endl;
@@ -187,7 +185,7 @@ void testHeapTopVal()
 	assert(s1->topVal() == 8);
 	s1->push(9);
 	assert(s1->topVal() == 9);
-	testLogger.stackDetails(s1);
+	logger.stackDetails(s1);
 	delete s1;
 
 	cout << "\nPassed" << endl;
@@ -204,7 +202,7 @@ void testHeapPush()
 	s1->push(3);
 	assert(s1->topVal() == 2);
 	assert(s1->getCurrentSize() == 2);
-	testLogger.stackDetails(*s1);
+	logger.stackDetails(*s1);
 	delete s1;
 
 	cout << "\nPassed" << endl;
@@ -220,7 +218,7 @@ void testHeapPop()
 	s1->pop();
 	assert(s1->topVal() == 1);
 	s1->pop();
-	testLogger.stackDetails(*s1);
+	logger.stackDetails(*s1);
 	//assert(s1->topVal() == -1);
 
 	delete s1;
@@ -231,23 +229,23 @@ void testHeapPop()
 // 16.1 - Passing in stack on stack as argument
 void testingStackArgument(Stack stackIn)
 {
-	testLogger.log("Stack passed in", "DEBUG");
+	logger.log("Stack passed in", "DEBUG");
 	assert(stackIn.getMaxSize() == 10);
 	assert(stackIn.topVal() == 1);
 	stackIn.push(2);
 	assert(stackIn.topVal() == 2);
-	testLogger.stackDetails(stackIn);
+	logger.stackDetails(stackIn);
 }
 
 // 16.2 - Passing in stack on heap as argument
 void testingHeapArgument(Stack* stackIn)
 {
-	testLogger.log("Stack on heap passed in", "DEBUG");
+	logger.log("Stack on heap passed in", "DEBUG");
 	assert(stackIn->getMaxSize() == 10);
 	assert(stackIn->topVal() == 1);
 	stackIn->push(2);
 	assert(stackIn->topVal() == 2);
-	testLogger.stackDetails(*stackIn);
+	logger.stackDetails(*stackIn);
 }
 
 // 16 - Passing to function
@@ -269,7 +267,7 @@ void testPassingAsArgument()
 // 17.1 - Takes in arguments to initialise a stack then returns it
 Stack createStackObj(int maxSizeIn = 10)
 {
-	testLogger.log("Stack initialised, now being returned", "DEBUG");
+	logger.log("Stack initialised, now being returned", "DEBUG");
 
 	return Stack(maxSizeIn);
 }
@@ -282,8 +280,8 @@ void testReturningStack()
 	assert(s1.getMaxSize() == 10);
 	s1.push(1);
 	assert(s1.topVal() == 1);
-	testLogger.log("Returned from function:", "DEBUG");
-	testLogger.stackDetails(s1);
+	logger.log("Returned from function:", "DEBUG");
+	logger.stackDetails(s1);
 	cout << "\nPassed" << endl;
 }
 
@@ -307,69 +305,69 @@ void testChainedAssignment()
 	s1.pop();
 	// s2 should be unchanged
 	assert(s1.topVal() != s2.topVal());  
-	testLogger.stackDetails(s1);
-	testLogger.stackDetails(s2);
-	testLogger.stackDetails(s3);
+	logger.stackDetails(s1);
+	logger.stackDetails(s2);
+	logger.stackDetails(s3);
 	cout << "\nPassed" << endl;
 }
 
 // Runs all tests
 void runAllTests()
 {
-	testLogger.log("TESTING ON STACK", "INFO");
-	testLogger.startTestCase(1, "Testing stack initialisation using default constructor");
+	logger.log("TESTING ON STACK", "INFO");
+	logger.startTestCase(1, "Testing stack initialisation using default constructor");
 	testCreateStack();
 
-	testLogger.startTestCase(2, "Create Explicit Stack");
+	logger.startTestCase(2, "Create Explicit Stack");
 	testCreateStackExplicit();
 
-	testLogger.startTestCase(3, "Checking top value on Stack");
+	logger.startTestCase(3, "Checking top value on Stack");
 	testTopVal();
 
-	testLogger.startTestCase(4, "Pushing to Stack");
+	logger.startTestCase(4, "Pushing to Stack");
 	testPush();
 
-	testLogger.startTestCase(5, "Pushing to full Stack");
+	logger.startTestCase(5, "Pushing to full Stack");
 	testPushFull();
 
-	testLogger.startTestCase(6, "Popping from Stack");
+	logger.startTestCase(6, "Popping from Stack");
 	testPop();
 
-	testLogger.startTestCase(7, "Popping from Empty Stack");
+	logger.startTestCase(7, "Popping from Empty Stack");
 	testPopEmpty();
 
-	testLogger.startTestCase(8, "Checking static ID");
+	logger.startTestCase(8, "Checking static ID");
 	testStaticId();
 
-	testLogger.startTestCase(9, "Testing copy constructor");
+	logger.startTestCase(9, "Testing copy constructor");
 	testCopyingConstructor();
 
-	testLogger.startTestCase(10, "Testing assignment operator");
+	logger.startTestCase(10, "Testing assignment operator");
 	testAssignmentOperator();
 
-	testLogger.log("TESTING ON HEAP", "INFO");
+	logger.log("TESTING ON HEAP", "INFO");
 	
-	testLogger.startTestCase(11, "Testing successful memory allocation on heap");
+	logger.startTestCase(11, "Testing successful memory allocation on heap");
 	testHeapInitialisation();
 
-	testLogger.startTestCase(12, "Verifying default values on the heap");
+	logger.startTestCase(12, "Verifying default values on the heap");
 	testHeapValues();
 
-	testLogger.startTestCase(13, "Testing the top value of a stack on the heap");
+	logger.startTestCase(13, "Testing the top value of a stack on the heap");
 	testHeapTopVal();
 
-	testLogger.startTestCase(14, "Testing pushing on the heap");
+	logger.startTestCase(14, "Testing pushing on the heap");
 	testHeapPush();
 
-	testLogger.startTestCase(15, "Testing popping on the heap");
+	logger.startTestCase(15, "Testing popping on the heap");
 	testHeapPop();
 
-	testLogger.startTestCase(16, "Passing in the stack as an argument (stack and heap)");
+	logger.startTestCase(16, "Passing in the stack as an argument (stack and heap)");
 	testPassingAsArgument();
 
-	testLogger.startTestCase(17, "Testing returning Stack from function");
+	logger.startTestCase(17, "Testing returning Stack from function");
 	testReturningStack();
 
-	testLogger.startTestCase(18, "Testing chained assignment");
+	logger.startTestCase(18, "Testing chained assignment");
 	testChainedAssignment();
 }
