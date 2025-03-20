@@ -3,8 +3,6 @@
 
 #include <iostream>
 
-class Stack;
-
 class StackLogger
 {
 public:

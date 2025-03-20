@@ -27,13 +27,9 @@ Stack::~Stack()
 }
 
 // Copy constructor
-Stack::Stack(const Stack& original) : _id(original._id), _maxSize(original._maxSize),
-_currentSize(original._currentSize), _stack(new int[_maxSize])
+Stack::Stack(const Stack& original) : _id(original._id)
 {
-	for (int i = 0; i < _currentSize; i++)
-	{
-		_stack[i] = original._stack[i];
-	}
+	copyHelper(original);
 	cout << "Copy Constructor" << endl;
 }
 
@@ -44,23 +40,29 @@ Stack& Stack::operator=(const Stack& original)
 	if (&original != this)
 	{
 		delete[] _stack;
-		_maxSize = original._maxSize;
-		_currentSize = original._currentSize;
-		_stack = new int[_maxSize];
-
-		for (int i = 0; i < _currentSize; i++)
-		{
-			_stack[i] = original._stack[i];
-		}
+		copyHelper(original);
 	}
 
 	return *this; // For cascading
 }
 
+// Copy helper to avoid code duplication
+void Stack::copyHelper(const Stack& original)
+{
+	_maxSize = original._maxSize;
+	_currentSize = original._currentSize;
+	_stack = new int[_maxSize];
+
+	for (int i = 0; i < _currentSize; i++)
+	{
+		_stack[i] = original._stack[i];
+	}
+}
+
 // Push to end for simulating a LIFO system
 void Stack::push(int element)
 {
-	if (!isFull() && element > 0)
+	if (!isFull())
 	{
 		_stack[_currentSize] = element;
 		_currentSize++;
@@ -73,7 +75,6 @@ void Stack::pop()
 	if (!isEmpty())
 	{
 		_currentSize--;
-		_stack[_currentSize] = -1;
 	}
 }
 
@@ -94,9 +95,8 @@ int Stack::topVal() const
 {
 	if (isEmpty())
 	{
-		return -1;
+		throw runtime_error("Stack is empty, there is no top value!");
 	}
-
 	return _stack[_currentSize - 1];
 }
 
@@ -114,7 +114,7 @@ int Stack::getCurrentSize() const
 	return _currentSize;
 }
 
-int* Stack::getStack() const
+const int* Stack::getStack() const
 {
 	return _stack;
 }

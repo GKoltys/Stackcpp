@@ -23,10 +23,12 @@ public:
 	int topVal() const;
 	int getMaxSize() const;
 	int getCurrentSize() const;
-	int* getStack() const;
+	const int* getStack() const;
 	int getId() const;
 
 private:
+	void copyHelper(const Stack&);
+
 	static int staticId;
 	const int _id;
 	int _maxSize;
