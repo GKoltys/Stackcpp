@@ -9,18 +9,18 @@ using SL = StackLogger;
 
 Temp::Temp()
 {
-	vector<Stack> _stackVect;
+    vector<Stack> _stackVect;
 }
 
 Temp::~Temp() {}
 
 void Temp::push(Stack stack)
 {
-	_stackVect.push_back(stack);
-	SL::log("Stack ID: " + to_string(stack.getId()) + " pushed into temp", "DEBUG");
+    _stackVect.push_back(stack);
+    SL::log("Stack ID: " + to_string(stack.getId()) + " pushed into temp", "DEBUG");
 }
 
 std::vector<Stack> Temp::getStackVert() const
 {
-	return _stackVect;
+    return _stackVect;
 }

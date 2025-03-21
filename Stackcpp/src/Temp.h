@@ -8,15 +8,15 @@ class Stack;
 class Temp
 {
 public:
-	Temp();
-	~Temp();
+    Temp();
+    ~Temp();
 
-	void push(Stack stack);
+    void push(Stack stack);
 
-	std::vector<Stack> getStackVert() const;
+    std::vector<Stack> getStackVert() const;
 
 private:
-	std::vector<Stack> _stackVect;
+    std::vector<Stack> _stackVect;
 };
 
 #endif
