@@ -4,11 +4,13 @@
 
 int main()
 {
+    // Creates and opens file for saving logs
     StackLogger::init();
 
     StackLogger::log("Running all tests...", "INFO");
     runAllTests();
 
+    // Closes log file
     StackLogger::close();
     return 0;
 }

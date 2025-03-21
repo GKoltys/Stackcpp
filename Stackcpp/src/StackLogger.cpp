@@ -30,7 +30,7 @@ void StackLogger::close()
 
 void StackLogger::log(const std::string& message)
 {
-	string logEntry = "\n" + getDateTime() + " " + message + "\n";
+	string logEntry = getDateTime() + " " + message + "\n";
 
 	cout << logEntry << endl;
 
@@ -47,7 +47,7 @@ void StackLogger::log(const std::string& message)
 
 void StackLogger::log(const std::string& message, const string& level)
 {
-	string logEntry = "\n" + getDateTime() + " [" + level + "] " + message + "\n";
+	string logEntry = getDateTime() + " [" + level + "] " + message + "\n";
 
 	cout << logEntry << endl;
 
@@ -95,7 +95,7 @@ void StackLogger::startTestCase(const int testID, const std::string& message)
 
 void StackLogger::stackDetails(const Stack& stack)
 {
-	string logEntry = "\n" + getDateTime() + "\nStack ID: " + to_string(stack.getId())
+	string logEntry = getDateTime() + "\nStack ID: " + to_string(stack.getId())
 		+ "\nMax Size: " + to_string(stack.getMaxSize())
 		+ "\nCurrent Size : " + to_string(stack.getCurrentSize())
 		+ "\nStack Content: [";
@@ -126,7 +126,7 @@ void StackLogger::stackDetails(const Stack& stack)
 
 void StackLogger::stackDetails(const Stack* stack)
 {
-	string logEntry = "\n" + getDateTime() +
+	string logEntry = getDateTime() +
 		"\nStack ID: " + to_string(stack->getId()) +
 		"\nMax Size: " + to_string(stack->getMaxSize()) +
 		"\nCurrent Size: " + to_string(stack->getCurrentSize()) +

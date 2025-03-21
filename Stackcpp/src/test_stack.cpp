@@ -4,6 +4,7 @@
 #include "Stack.h"
 #include "test_stack.h"
 #include "StackLogger.h"
+#include "Temp.h"
 
 using namespace std;
 using SL = StackLogger;
@@ -317,7 +318,28 @@ void testChainedAssignment()
 	SL::log("Passed", "INFO");
 }
 
-// 19
+// 19.1 - Vector of Stacks as argument
+//		- Returns Vector of Stacks
+vector<Stack> stackVectorIO(vector<Stack> vectIn)
+{
+	return vectIn;
+}
+
+// 19 - Passing a vector of stacks into a function
+void testTemp()
+{
+	Temp temp;
+	Stack s1, s2(5);
+	Stack* s3 = new Stack();
+	Stack* s4 = new Stack(15);
+
+	temp.push(s1);
+	temp.push(s2);
+	temp.push(*s3);
+	temp.push(*s4);
+
+	vector<Stack> outputVect = stackVectorIO(temp.getStackVert());
+}
 
 // Runs all tests
 void runAllTests()
@@ -378,4 +400,7 @@ void runAllTests()
 
 	SL::startTestCase(18, "Testing chained assignment");
 	testChainedAssignment();
+
+	SL::startTestCase(19, "Passing a vector of stacks into a function");
+	testTemp();
 }

@@ -130,10 +130,12 @@
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\Stack.cpp" />
     <ClCompile Include="src\StackLogger.cpp" />
+    <ClCompile Include="src\Temp.cpp" />
     <ClCompile Include="src\test_stack.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\StackLogger.h" />
+    <ClInclude Include="src\Temp.h" />
     <ClInclude Include="src\test_stack.h" />
     <ClInclude Include="src\Stack.h" />
   </ItemGroup>
