@@ -340,6 +340,8 @@ void testTemp()
 
     vector<Stack> outputVect = stackVectorIO(temp.getStackVert());
     SL::log("Passed", "INFO");
+
+    delete s3, s4;
 }
 
 // Runs all tests
