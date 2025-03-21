@@ -1,9 +1,14 @@
 #include <iostream>
 #include "test_stack.h"
+#include "StackLogger.h"
 
 int main()
 {
-    std::cout << "Running all tests...\n";
+    StackLogger::init();
+
+    StackLogger::log("Running all tests...", "INFO");
     runAllTests();
+
+    StackLogger::close();
     return 0;
 }

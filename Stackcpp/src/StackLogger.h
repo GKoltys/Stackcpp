@@ -10,22 +10,19 @@ class Stack;
 class StackLogger
 {
 public:
-	StackLogger(const std::string& filename="stackLog.txt");
-	~StackLogger();
+	static void init(const std::string& filename = "stackLog.txt");
+	static void close();
 
-	void log(const std::string& message);
-	void log(const std::string& message, const std::string& level);
-	void startTestCase(const std::string& message);
-	void startTestCase(const int testID, const std::string& message);
-	void stackDetails(const Stack& stack);
-	void stackDetails(const Stack* stack);
-	std::string getDateTime();
+	static void log(const std::string& message);
+	static void log(const std::string& message, const std::string& level);
+	static void startTestCase(const std::string& message);
+	static void startTestCase(const int testID, const std::string& message);
+	static void stackDetails(const Stack& stack);
+	static void stackDetails(const Stack* stack);
+	static std::string getDateTime();
 
 private:
-	std::ofstream logFile;
-	std::string toFile;
+	static std::ofstream logFile;
 };
-
-extern StackLogger logger;
 
 #endif

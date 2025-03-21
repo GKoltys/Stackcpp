@@ -6,42 +6,40 @@
 using namespace std;
 using SL = StackLogger;
 
-SL logger;
-
 int Stack::staticId = 1;
 
 // Default
 Stack::Stack() : _id(staticId++), _maxSize(10), _currentSize(0)
 {
 	_stack = new int[_maxSize];
-	logger.log("Constructor ID: " + to_string(_id), "DEBUG");
+	SL::log("Constructor ID: " + to_string(_id), "DEBUG");
 }
 
 // Explicit
 Stack::Stack(int maxSize) : _id(staticId++), _maxSize(maxSize), _currentSize(0)
 {
 	_stack = new int[_maxSize];
-	logger.log("Explicit Constructor ID: " + to_string(_id), "DEBUG");
+	SL::log("Explicit Constructor ID: " + to_string(_id), "DEBUG");
 }
 
 // Destructor
 Stack::~Stack()
 {
 	delete[] _stack;
-	logger.log("Destructor ID: " + to_string(_id), "DEBUG");
+	SL::log("Destructor ID: " + to_string(_id), "DEBUG");
 }
 
 // Copy constructor
 Stack::Stack(const Stack& original) : _id(original._id)
 {
 	copyHelper(original);
-	logger.log("Copy Constructor", "DEBUG");
+	SL::log("Copy Constructor", "DEBUG");
 }
 
 // Assignment operator
 Stack& Stack::operator=(const Stack& original)
 {
-	logger.log("Operator Assignment", "DEBUG");
+	SL::log("Operator Assignment", "DEBUG");
 	if (&original != this)
 	{
 		delete[] _stack;
@@ -72,11 +70,11 @@ void Stack::push(int element)
 	{
 		_stack[_currentSize] = element;
 		_currentSize++;
-		logger.log("Element: " + to_string(element) + " pushed into ID: " + to_string(_id), "DEBUG");
+		SL::log("Element: " + to_string(element) + " pushed into ID: " + to_string(_id), "DEBUG");
 	}
 	else
 	{
-		logger.log("Stack is full!", "DEBUG");
+		SL::log("Stack is full!", "DEBUG");
 	}
 }
 
@@ -86,11 +84,11 @@ void Stack::pop()
 	if (!isEmpty())
 	{
 		_currentSize--;
-		logger.log("Element popped from: " + to_string(_id), "DEBUG");
+		SL::log("Element popped from: " + to_string(_id), "DEBUG");
 	}
 	else
 	{
-		logger.log("Stack is empty, nothing to pop from ID:" + to_string(_id), "DEBUG");
+		SL::log("Stack is empty, nothing to pop from ID:" + to_string(_id), "DEBUG");
 	}
 }
 
@@ -111,7 +109,7 @@ int Stack::topVal() const
 {
 	if (isEmpty())
 	{
-		throw runtime_error("Stack is empty, there is no top value!");
+		throw runtime_error("Stack is empty, there is no top value");
 	}
 	return _stack[_currentSize - 1];
 }
