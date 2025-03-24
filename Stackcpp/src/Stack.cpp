@@ -26,20 +26,20 @@ Stack::Stack(int maxSize) : _id(staticId++), _maxSize(maxSize), _currentSize(0)
 Stack::~Stack()
 {
     delete[] _stack;
-    SL::log("Destructor ID: " + to_string(_id), "DEBUG");
+    SL::log("Stack Destructor ID: " + to_string(_id), "DEBUG");
 }
 
 // Copy constructor
 Stack::Stack(const Stack& original) : _id(original._id)
 {
     copyHelper(original);
-    SL::log("Copy Constructor", "DEBUG");
+    SL::log("Stack copy Constructor", "DEBUG");
 }
 
 // Assignment operator
 Stack& Stack::operator=(const Stack& original)
 {
-    SL::log("Operator Assignment", "DEBUG");
+    SL::log("Stack Operator Assignment", "DEBUG");
     if (&original != this)
     {
         delete[] _stack;

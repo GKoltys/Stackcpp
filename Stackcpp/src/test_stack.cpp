@@ -318,11 +318,18 @@ void testChainedAssignment()
     SL::log("Passed", "INFO");
 }
 
-// 19.1 - Vector of Stacks as argument
-//		- Returns Vector of Stacks
-vector<Stack> stackVectorIO(vector<Stack> vectIn)
+// 19.1 - Temp container as an argument
+//      - Returns new copy
+Temp tempIO(Temp tempIn)
 {
-    return vectIn;
+    SL::log("Temp container passed in by value", "DEBUG");
+    Temp newTemp(tempIn);
+
+    Stack s3;
+    newTemp.push(s3);
+
+    SL::log("New copied Temp container being returned", "DEBUG");
+    return newTemp;
 }
 
 // 19 - Passing a vector of stacks into a function
@@ -338,7 +345,8 @@ void testTemp()
     temp.push(*s3);
     temp.push(*s4);
 
-    vector<Stack> outputVect = stackVectorIO(temp.getStackVert());
+    Temp newTemp;
+    newTemp = tempIO(temp);
     SL::log("Passed", "INFO");
 
     delete s3, s4;

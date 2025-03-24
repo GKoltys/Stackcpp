@@ -11,6 +11,9 @@ public:
     Temp();
     ~Temp();
 
+    Temp(const Temp&);
+    Temp& operator=(const Temp&);
+
     void push(Stack stack);
 
     std::vector<Stack> getStackVert() const;

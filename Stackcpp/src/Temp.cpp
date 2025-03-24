@@ -12,7 +12,27 @@ Temp::Temp()
     vector<Stack> _stackVect;
 }
 
-Temp::~Temp() {}
+Temp::~Temp()
+{
+    SL::log("Temp Destructor", "DEBUG");
+}
+
+Temp::Temp(const Temp& original) : _stackVect(original._stackVect)
+{
+    SL::log("Temp copy Constructor", "DEBUG");
+}
+
+Temp& Temp::operator=(const Temp& original)
+{
+    SL::log("Temp Operator Assignment", "DEBUG");
+    if (&original != this)
+    {
+        _stackVect = original._stackVect;
+    }
+
+    // For cascading
+    return *this;
+}
 
 void Temp::push(Stack stack)
 {
