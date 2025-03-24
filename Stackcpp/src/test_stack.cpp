@@ -412,6 +412,6 @@ void runAllTests()
     SL::startTestCase(18, "Testing chained assignment");
     testChainedAssignment();
 
-    SL::startTestCase(19, "Passing a vector of stacks into a function");
+    SL::startTestCase(19, "Passing and returning Temp containers from function");
     testTemp();
 }
