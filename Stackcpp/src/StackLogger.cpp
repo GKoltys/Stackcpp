@@ -108,10 +108,11 @@ void StackLogger::startTestCase(const int testID, const std::string& message)
 // Log for a Stacks content (stack)
 void StackLogger::stackDetails(const Stack& stack)
 {
-    string logEntry = getDateTime() + "\nStack ID: " + to_string(stack.getId())
-        + "\nMax Size: " + to_string(stack.getMaxSize())
-        + "\nCurrent Size : " + to_string(stack.getCurrentSize())
-        + "\nStack Content: [";
+    string logEntry = getDateTime() +
+        " Stack ID: " + to_string(stack.getId()) +
+        ", Max Size: " + to_string(stack.getMaxSize()) +
+        ", Current Size : " + to_string(stack.getCurrentSize()) +
+        ", Stack Content: [";
 
 
     for (int i = 0; i < stack.getCurrentSize(); i++)
@@ -137,10 +138,10 @@ void StackLogger::stackDetails(const Stack& stack)
 void StackLogger::stackDetails(const Stack* stack)
 {
     string logEntry = getDateTime() +
-        "\nStack ID: " + to_string(stack->getId()) +
-        "\nMax Size: " + to_string(stack->getMaxSize()) +
-        "\nCurrent Size: " + to_string(stack->getCurrentSize()) +
-        "\nStack Content: [";
+        " Stack ID: " + to_string(stack->getId()) +
+        ", Max Size: " + to_string(stack->getMaxSize()) +
+        ", Current Size: " + to_string(stack->getCurrentSize()) +
+        ", Stack Content: [";
 
     for (int i = 0; i < stack->getCurrentSize(); i++)
     {
