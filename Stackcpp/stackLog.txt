@@ -1,0 +1,283 @@
+2025-03-24 18:04:10 [INFO] Running all tests...
+2025-03-24 18:04:10 [INFO] TESTING ON STACK
+
+---- Test Case 1: Testing stack initialisation using default constructor ----
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 1
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 2
+2025-03-24 18:04:10 Stack ID: 1, Max Size: 10, Current Size : 0, Stack Content: []
+2025-03-24 18:04:10 Stack ID: 2, Max Size: 10, Current Size : 0, Stack Content: []
+2025-03-24 18:04:10 [INFO] Passed
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 2
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 1
+
+---- Test Case 2: Create Explicit Stack ----
+2025-03-24 18:04:10 [DEBUG] Explicit Constructor ID: 3
+2025-03-24 18:04:10 [DEBUG] Explicit Constructor ID: 4
+2025-03-24 18:04:10 Stack ID: 3, Max Size: 5, Current Size : 0, Stack Content: []
+2025-03-24 18:04:10 Stack ID: 4, Max Size: 20, Current Size : 0, Stack Content: []
+2025-03-24 18:04:10 [INFO] Passed
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 4
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 3
+
+---- Test Case 3: Checking top value on Stack ----
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 5
+2025-03-24 18:04:10 [DEBUG] Element: 7 pushed into ID: 5
+2025-03-24 18:04:10 [DEBUG] Element: 8 pushed into ID: 5
+2025-03-24 18:04:10 [DEBUG] Element: 9 pushed into ID: 5
+2025-03-24 18:04:10 Stack ID: 5, Max Size: 10, Current Size : 3, Stack Content: [7, 8, 9]
+2025-03-24 18:04:10 [INFO] Passed
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 5
+
+---- Test Case 4: Pushing to Stack ----
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 6
+2025-03-24 18:04:10 [DEBUG] Element: 1 pushed into ID: 6
+2025-03-24 18:04:10 [DEBUG] Element: 2 pushed into ID: 6
+2025-03-24 18:04:10 [DEBUG] Element: 3 pushed into ID: 6
+2025-03-24 18:04:10 [DEBUG] Element: 5 pushed into ID: 6
+2025-03-24 18:04:10 Stack ID: 6, Max Size: 10, Current Size : 4, Stack Content: [1, 2, 3, 5]
+2025-03-24 18:04:10 [INFO] Passed
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 6
+
+---- Test Case 5: Pushing to full Stack ----
+2025-03-24 18:04:10 [DEBUG] Explicit Constructor ID: 7
+2025-03-24 18:04:10 [DEBUG] Element: 1 pushed into ID: 7
+2025-03-24 18:04:10 [DEBUG] Element: 2 pushed into ID: 7
+2025-03-24 18:04:10 [DEBUG] Stack is full!
+2025-03-24 18:04:10 Stack ID: 7, Max Size: 2, Current Size : 2, Stack Content: [1, 2]
+2025-03-24 18:04:10 [INFO] Passed
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 7
+
+---- Test Case 6: Popping from Stack ----
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 8
+2025-03-24 18:04:10 [DEBUG] Element: 1 pushed into ID: 8
+2025-03-24 18:04:10 [DEBUG] Element: 2 pushed into ID: 8
+2025-03-24 18:04:10 [DEBUG] Element: 3 pushed into ID: 8
+2025-03-24 18:04:10 [DEBUG] Element popped from: 8
+2025-03-24 18:04:10 [DEBUG] Element popped from: 8
+2025-03-24 18:04:10 Stack ID: 8, Max Size: 10, Current Size : 1, Stack Content: [1]
+2025-03-24 18:04:10 [INFO] Passed
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 8
+
+---- Test Case 7: Popping from Empty Stack ----
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 9
+2025-03-24 18:04:10 [DEBUG] Stack is empty, nothing to pop from ID:9
+2025-03-24 18:04:10 [INFO] Checking the top value of an empty stack
+2025-03-24 18:04:10 [ERROR] Stack is empty, there is no top value
+2025-03-24 18:04:10 Stack ID: 9, Max Size: 10, Current Size : 0, Stack Content: []
+2025-03-24 18:04:10 [INFO] Passed
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 9
+
+---- Test Case 8: Checking static ID ----
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 10
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 11
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 12
+2025-03-24 18:04:10 Stack ID: 10, Max Size: 10, Current Size : 0, Stack Content: []
+2025-03-24 18:04:10 Stack ID: 11, Max Size: 10, Current Size : 0, Stack Content: []
+2025-03-24 18:04:10 Stack ID: 12, Max Size: 10, Current Size : 0, Stack Content: []
+2025-03-24 18:04:10 [INFO] Passed
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 12
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 11
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 10
+
+---- Test Case 9: Testing copy constructor ----
+2025-03-24 18:04:10 [DEBUG] Explicit Constructor ID: 13
+2025-03-24 18:04:10 [DEBUG] Element: 1 pushed into ID: 13
+2025-03-24 18:04:10 [DEBUG] Element: 2 pushed into ID: 13
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 Stack ID: 13, Max Size: 8, Current Size : 2, Stack Content: [1, 2]
+2025-03-24 18:04:10 Stack ID: 13, Max Size: 8, Current Size : 2, Stack Content: [1, 2]
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 13
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 13
+
+---- Test Case 10: Testing assignment operator ----
+2025-03-24 18:04:10 [DEBUG] Explicit Constructor ID: 14
+2025-03-24 18:04:10 [DEBUG] Explicit Constructor ID: 15
+2025-03-24 18:04:10 [DEBUG] Element: 1 pushed into ID: 14
+2025-03-24 18:04:10 [DEBUG] Element: 2 pushed into ID: 14
+2025-03-24 18:04:10 [DEBUG] s1:
+2025-03-24 18:04:10 Stack ID: 14, Max Size: 20, Current Size : 2, Stack Content: [1, 2]
+2025-03-24 18:04:10 [DEBUG] s2 before:
+2025-03-24 18:04:10 Stack ID: 15, Max Size: 5, Current Size : 0, Stack Content: []
+2025-03-24 18:04:10 [DEBUG] Stack Operator Assignment
+2025-03-24 18:04:10 [DEBUG] s2 after:
+2025-03-24 18:04:10 Stack ID: 15, Max Size: 20, Current Size : 2, Stack Content: [1, 2]
+2025-03-24 18:04:10 [INFO] Passed
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 15
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 14
+2025-03-24 18:04:10 [INFO] TESTING ON HEAP
+
+---- Test Case 11: Testing successful memory allocation on heap ----
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 16
+2025-03-24 18:04:10 Stack ID: 16, Max Size: 10, Current Size : 0, Stack Content: []
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 16
+2025-03-24 18:04:10 [INFO] Passed
+
+---- Test Case 12: Verifying default values on the heap ----
+2025-03-24 18:04:10 [DEBUG] Explicit Constructor ID: 17
+2025-03-24 18:04:10 Stack ID: 17, Max Size: 5, Current Size : 0, Stack Content: []
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 17
+2025-03-24 18:04:10 [INFO] Passed
+
+---- Test Case 13: Testing the top value of a stack on the heap ----
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 18
+2025-03-24 18:04:10 [DEBUG] Element: 7 pushed into ID: 18
+2025-03-24 18:04:10 [DEBUG] Element: 8 pushed into ID: 18
+2025-03-24 18:04:10 [DEBUG] Element: 9 pushed into ID: 18
+2025-03-24 18:04:10 Stack ID: 18, Max Size: 10, Current Size: 3, Stack Content: [7, 8, 9]
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 18
+2025-03-24 18:04:10 [INFO] Passed
+
+---- Test Case 14: Testing pushing on the heap ----
+2025-03-24 18:04:10 [DEBUG] Explicit Constructor ID: 19
+2025-03-24 18:04:10 [DEBUG] Element: 1 pushed into ID: 19
+2025-03-24 18:04:10 [DEBUG] Element: 2 pushed into ID: 19
+2025-03-24 18:04:10 [DEBUG] Stack is full!
+2025-03-24 18:04:10 Stack ID: 19, Max Size: 2, Current Size : 2, Stack Content: [1, 2]
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 19
+2025-03-24 18:04:10 [INFO] Passed
+
+---- Test Case 15: Testing popping on the heap ----
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 20
+2025-03-24 18:04:10 [DEBUG] Element: 1 pushed into ID: 20
+2025-03-24 18:04:10 [DEBUG] Element: 2 pushed into ID: 20
+2025-03-24 18:04:10 [DEBUG] Element popped from: 20
+2025-03-24 18:04:10 [DEBUG] Element popped from: 20
+2025-03-24 18:04:10 Stack ID: 20, Max Size: 10, Current Size : 0, Stack Content: []
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 20
+2025-03-24 18:04:10 [INFO] Passed
+
+---- Test Case 16: Passing in the stack as an argument (stack and heap) ----
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 21
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 22
+2025-03-24 18:04:10 [DEBUG] Element: 1 pushed into ID: 21
+2025-03-24 18:04:10 [DEBUG] Element: 1 pushed into ID: 22
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack passed in
+2025-03-24 18:04:10 [DEBUG] Element: 2 pushed into ID: 21
+2025-03-24 18:04:10 Stack ID: 21, Max Size: 10, Current Size : 2, Stack Content: [1, 2]
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 21
+2025-03-24 18:04:10 [DEBUG] Stack on heap passed in
+2025-03-24 18:04:10 [DEBUG] Element: 2 pushed into ID: 22
+2025-03-24 18:04:10 Stack ID: 22, Max Size: 10, Current Size : 2, Stack Content: [1, 2]
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 22
+2025-03-24 18:04:10 [INFO] Passed
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 21
+
+---- Test Case 17: Testing returning Stack from function ----
+2025-03-24 18:04:10 [DEBUG] Stack initialised, now being returned
+2025-03-24 18:04:10 [DEBUG] Explicit Constructor ID: 23
+2025-03-24 18:04:10 [DEBUG] Element: 1 pushed into ID: 23
+2025-03-24 18:04:10 [DEBUG] Returned from function:
+2025-03-24 18:04:10 Stack ID: 23, Max Size: 10, Current Size : 1, Stack Content: [1]
+2025-03-24 18:04:10 [INFO] Passed
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 23
+
+---- Test Case 18: Testing chained assignment ----
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 24
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 25
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 26
+2025-03-24 18:04:10 [DEBUG] Element: 1 pushed into ID: 26
+2025-03-24 18:04:10 [DEBUG] Element: 2 pushed into ID: 26
+2025-03-24 18:04:10 [DEBUG] Element: 3 pushed into ID: 26
+2025-03-24 18:04:10 [DEBUG] Stack Operator Assignment
+2025-03-24 18:04:10 [DEBUG] Stack Operator Assignment
+2025-03-24 18:04:10 [DEBUG] Element popped from: 24
+2025-03-24 18:04:10 Stack ID: 24, Max Size: 10, Current Size : 2, Stack Content: [1, 2]
+2025-03-24 18:04:10 Stack ID: 25, Max Size: 10, Current Size : 3, Stack Content: [1, 2, 3]
+2025-03-24 18:04:10 Stack ID: 26, Max Size: 10, Current Size : 3, Stack Content: [1, 2, 3]
+2025-03-24 18:04:10 [INFO] Passed
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 26
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 25
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 24
+
+---- Test Case 19: Passing and returning Temp containers from function ----
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 27
+2025-03-24 18:04:10 [DEBUG] Explicit Constructor ID: 28
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 29
+2025-03-24 18:04:10 [DEBUG] Explicit Constructor ID: 30
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack ID: 27 pushed into temp
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 27
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 27
+2025-03-24 18:04:10 [DEBUG] Stack ID: 28 pushed into temp
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 28
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 27
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 28
+2025-03-24 18:04:10 [DEBUG] Stack ID: 29 pushed into temp
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 29
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 27
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 28
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 29
+2025-03-24 18:04:10 [DEBUG] Stack ID: 30 pushed into temp
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 30
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Temp copy Constructor
+2025-03-24 18:04:10 [DEBUG] Temp container passed in by value
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Temp copy Constructor
+2025-03-24 18:04:10 [DEBUG] Constructor ID: 31
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 27
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 28
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 29
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 30
+2025-03-24 18:04:10 [DEBUG] Stack ID: 31 pushed into temp
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 31
+2025-03-24 18:04:10 [DEBUG] New copied Temp container being returned
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 31
+2025-03-24 18:04:10 [DEBUG] Temp Destructor
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 27
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 28
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 29
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 30
+2025-03-24 18:04:10 [DEBUG] Temp Operator Assignment
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Stack copy Constructor
+2025-03-24 18:04:10 [DEBUG] Temp Destructor
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 27
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 28
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 29
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 30
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 31
+2025-03-24 18:04:10 [INFO] Passed
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 29
+2025-03-24 18:04:10 [DEBUG] Temp Destructor
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 27
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 28
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 29
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 30
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 31
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 28
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 27
+2025-03-24 18:04:10 [DEBUG] Temp Destructor
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 27
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 28
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 29
+2025-03-24 18:04:10 [DEBUG] Stack Destructor ID: 30
